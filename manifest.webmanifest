@@ -1,0 +1,16 @@
+{
+ "name": "Elektro-Rechner",
+ "short_name": "Elektro-Rechner",
+ "description": "Querschnittsberechnung nach Spannungsfall",
+ "id": "index.html",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0A0F14",
+ "theme_color": "#0A0F14",
+ "lang": "de",
+ "icons": [
+  {"src": "icon-1.43.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+  {"src": "icon-maskable-1.43.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+ ]
+}

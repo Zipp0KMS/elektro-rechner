@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem('er-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Elektro-Rechner</title>
+<link rel="manifest" href="manifest.webmanifest?v=1.43">
+<meta name="theme-color" content="#F5EEE4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon-1.43.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5EEE4,#0A0F14);--card:light-dark(#FFFCF7,#0D2327);--ink:light-dark(#0A0F14,#EADCC8);--mut:light-dark(#4F6466,#9DBCBE);--div:light-dark(#DDCDB6,#1D4C4E);--fill:light-dark(#EFE4D4,#0F3D3E);--prim:light-dark(#2E6F73,#7FB3B8);--onP:light-dark(#ffffff,#0A0F14);--primS:light-dark(#CFE3E4,#1E5558);--infoInk:light-dark(#0F3D3E,#D6ECEE);--bar:light-dark(#BFAF95,#55625F);--warn:light-dark(#A94F16,#E07B3C);--err:light-dark(#C62828,#EF5350);--brand:#C6601F;--res:light-dark(#7A5C10,#E2C474);--resF:light-dark(#F2E6C2,#3A3320);--resB:light-dark(#9E7C1A,#C8A64E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.pic{display:block;background:light-dark(#fff,#EADCC8);border-radius:8px}.pic svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="ph" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#222" stroke-width="1.2"/></pattern>
+<pattern id="pg" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#222" stroke-width=".7"/></pattern>
+<pattern id="pw" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 5Q3.5 0 7 5T14 5" fill="none" stroke="#222" stroke-width=".8"/></pattern>
+</defs></svg>
+<style>
+.tb{height:56px;display:flex;align-items:center;gap:12px;padding:0 max(16px,env(safe-area-inset-left,0px));max-width:1240px;margin:0 auto}
+.tb h1{margin:0;font-size:20px;font-weight:400;display:flex;align-items:center;white-space:nowrap;min-width:0;line-height:1.2}.tb h1 .h1s{color:var(--mut);border-left:1.5px solid var(--mut);margin-left:12px;padding-left:12px;overflow:hidden;text-overflow:ellipsis}@media(max-width:430px){.tb{gap:10px}.tb h1{font-size:17px;flex-direction:column;align-items:flex-start;line-height:1.15}.tb h1 .h1s{font-size:14px;margin-left:0;padding-left:0;border-left:0;max-width:100%}}@media(max-width:374px){.tb h1{font-size:16px}.tb h1 .h1s{font-size:13px}}
+.tb svg{width:24px;height:24px;fill:var(--brand)}
+.tb .logo{width:32px;height:32px;flex:none;display:block}.tb .logo img{width:32px;height:32px;display:block}.logo-d{display:none!important}:root[data-theme=dark] .logo-l{display:none!important}:root[data-theme=dark] .logo-d{display:block!important}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none!important}:root:not([data-theme=light]) .logo-d{display:block!important}}@media print{:root:root .tb .logo-l{display:block!important}:root:root .tb .logo-d{display:none!important}}
+.thb{width:40px;height:40px;display:grid;place-items:center;flex:none;margin-left:auto;border:1px solid var(--div);border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;transition:background .12s,color .12s}
+.thb:hover{background:var(--fill);color:var(--ink)}.thb:focus-visible{outline:2px solid var(--prim)}
+.tb .thb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;gap:16px;padding:4px 16px 32px;max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--div);border-radius:12px;padding:16px}
+#tip{position:fixed;z-index:40;max-width:280px;padding:6px 10px;border-radius:8px;background:light-dark(#0F3D3E,#2E6F73);color:#fff;font-size:12px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s}#tip.on{opacity:1}
+.csb{position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent}
+.us+.csb{inset:auto 0 0 auto;width:64px;height:42px}
+.upk+.csb{inset:0 0 0 auto;width:44px}
+.tf select{pointer-events:none}
+.tf>span{z-index:2}
+#menu{position:fixed;z-index:50;min-width:140px;max-height:min(360px,60vh);overflow:auto;padding:6px 0;background:var(--card);border:1px solid var(--div);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12);opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top;transition:opacity .12s,transform .12s;pointer-events:none}
+#menu.on{opacity:1;transform:none;pointer-events:auto}
+#menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink);font:16px Roboto,system-ui,sans-serif;text-align:left;cursor:pointer}
+#menu button:hover,#menu button:focus-visible{background:var(--fill);outline:0}
+#menu button.sel{color:var(--prim);font-weight:500;background:var(--fill);background:color-mix(in srgb,var(--prim) 10%,var(--card))}
+#menu button.sel::after{content:"";margin-left:auto;width:16px;height:16px;flex:none;background:var(--prim);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%)}
+#menu button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.tipb{position:absolute;top:0;right:0;width:44px;height:30px;border:0;background:none;color:var(--mut);padding:0 10px 0 0;display:grid;place-items:center end;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}.has-tip>span:first-child{right:38px}.has-tip .swl{padding-right:28px}.tipb .ic{width:16px;height:16px;margin:0}
+
+
+.mqw{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:0 1 auto}.mqi{display:inline-block}
+.mqw.mq{text-overflow:clip}.mqw.mq .mqi{animation:mq var(--t,6s) ease-in-out infinite alternate}
+@keyframes mq{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(var(--d))}}
+.ft{text-align:center;font-size:12px;color:var(--mut);padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.card h2{margin:0 0 12px;font-size:20px;font-weight:400;line-height:1.3;display:flex;align-items:center;flex-wrap:wrap;row-gap:6px}
+</style>
+<div class="tb"><span class="logo"><img class="logo-l" src="icon-1.43.svg" alt=""><img class="logo-d" src="logo-dark-1.43.svg" alt=""></span><svg class="logo-old" hidden viewBox="0 0 2048 2048" aria-hidden="true"><rect width="2048" height="2048" rx="450" fill="#0A0F14"/><g transform="translate(1024 1024) scale(1.3) translate(-1024 -1024)"><g transform="translate(1024 1024) scale(1.075) translate(-966 -966)"><circle cx="966" cy="966" r="504" fill="none" stroke="#0F3D3E" stroke-width="108"/><g fill="#C6601F" stroke="#0A0F14" stroke-width="20"><circle cx="966" cy="730" r="125"/><circle cx="760" cy="1095" r="125"/><circle cx="1171" cy="1095" r="125"/></g><g fill="none" stroke="#EADCC8" stroke-width="70"><circle cx="966" cy="730" r="170"/><circle cx="760" cy="1095" r="170"/><circle cx="1171" cy="1095" r="170"/></g><path d="M1202 460L826 1008H972L720 1488L1152 902H1012Z" fill="#0A0F14" stroke="#0A0F14" stroke-width="70" stroke-linejoin="round"/><path d="M1202 460L826 1008H972L720 1488L1152 902H1012Z" fill="#EADCC8" stroke="#EADCC8" stroke-width="16"/><path d="M1202 460L826 1008H972L720 1488L1152 902H1012Z" fill="#C6601F"/></g></g></svg><h1>Elektro-Rechner<span class="h1s">Querschnittsberechnung</span></h1><button type="button" class="thb" id="thm" aria-label="Design umschalten"></button></div>
+<main id="tabL">
+<style>
+.st{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.st b{font-size:40px;font-weight:400;line-height:1}
+.st span{font-size:16px;color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:14px}
+.kv div{background:var(--fill);border-radius:12px;padding:8px 12px}
+.kv b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv span{font-size:12px;color:var(--mut)}
+.kv .w b{color:var(--warn)}
+.kvx{grid-template-columns:repeat(2,minmax(0,1fr))}.kvx b{font-size:24px;line-height:1.2}.kv:empty{display:none}.kvx+.kv{margin-top:8px}
+.kvx div{background:var(--resF)}.kvx b,.kvx span{color:var(--res)}.kvx .w b{color:var(--warn)}
+#kv,#ukv{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:12px}#kv div,#ukv div{background:none;border-radius:0;border-top:1px solid var(--div);padding:7px 0;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px}#kv b,#ukv b{font-size:15px;flex:none}#kv span,#ukv span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){#kv,#ukv{grid-template-columns:minmax(0,1fr)}}
+.kv b .ic{width:1em;height:1em;vertical-align:-.12em;margin-right:5px}
+:root[data-theme=dark] .pic{background:#0A0F14}:root[data-theme=dark] .pic svg{filter:invert(.9) hue-rotate(180deg)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pic{background:#0A0F14}:root:not([data-theme=light]) .pic svg{filter:invert(.9) hue-rotate(180deg)}}
+.st b{font-size:48px;font-weight:500;color:var(--res)}
+.ch2:empty{display:none}
+.tf input::-webkit-inner-spin-button,.tf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.tf input[type=number]{-moz-appearance:textfield}
+.ms{display:inline-flex;align-items:center;margin-left:12px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;color:var(--warn);background:var(--fill);background:color-mix(in srgb,var(--warn) 14%,var(--fill));line-height:1.5}.ms:empty{display:none}
+h2 .ms .ic{width:13px;height:13px;margin-right:4px;color:var(--warn);vertical-align:0}
+.uk h3{display:flex;align-items:center}.uk h3 .ic,.ex summary b .ic{color:var(--prim)}
+.ch2.inf{background:var(--primS);color:var(--infoInk)}
+.ch2.bad{background:var(--err);color:#fff}
+.tf.req{border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn);background:var(--fill);background:color-mix(in srgb,var(--warn) 14%,var(--fill))}.tf.req>span{color:var(--warn)}
+.tf.err{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}.tf.err>span{color:var(--err)}
+.errt{color:var(--err)!important}
+.ch2{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--fill);color:var(--mut)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.hd h2{margin:0}
+.tbtn{font:500 14px Roboto,system-ui,sans-serif;color:var(--prim);background:transparent;border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.tbtn:hover{background:var(--fill)}.tbtn:focus-visible{outline:2px solid var(--prim)}
+.uk{margin-top:16px;padding-top:16px;border-top:1px solid var(--div)}
+.uk .hd{margin-bottom:0}
+.uk h3{margin:0;font-size:16px;font-weight:500}
+.uk .tf{width:170px;flex:none}
+</style>
+<style>
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hd{flex-wrap:wrap}.hb{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}.hd .hb .tbtn{padding:0 10px}
+.hd:has(>.hb){flex-wrap:nowrap;gap:8px}.hd>.hb{flex:none;flex-wrap:nowrap}.hd:has(>.hb) h2{white-space:nowrap;min-width:0;flex-wrap:nowrap}.hd .hb .tbtn{padding:0 8px;white-space:nowrap}.hd .hb .tbtn .ic{margin-right:4px}
+@media(max-width:430px){.hd .hb .tbtn{padding:0 6px;font-size:13px}.hd .hb .tbtn .ic{width:16px;height:16px;margin-right:3px;vertical-align:-3px}.hd>.hb{gap:0}}
+@media(max-width:374px){.hd:has(>.hb) h2{font-size:18px}.hd:has(>.hb) h2 .ic{width:20px;height:20px;margin-right:6px}}
+#rA{display:inline-block;transform-origin:left bottom}#rA.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(.92);opacity:.3}60%{transform:scale(1.03);opacity:1}}
+.bar{transition:width .5s cubic-bezier(.2,.8,.2,1),background .2s;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.mk{transition:left .5s cubic-bezier(.2,.8,.2,1)}
+#axm{position:relative;height:22px;margin-bottom:6px}#axm:empty{display:none}#axm span{position:absolute;top:0;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums;transition:left .5s cubic-bezier(.2,.8,.2,1)}
+#rul .rr{animation:fin .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fin{from{opacity:0;transform:translateY(4px)}}
+main:not([hidden]){animation:fin .25s ease-out}
+.open .dlg{animation:dlg .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:scale(.96)}}
+#rul .rr .dt{display:none;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#rul .rr .dt .over{color:var(--warn);font-weight:500}
+@media(min-width:901px){main{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.rcol.stk{position:sticky;top:12px}#rul .rr{grid-template-columns:auto minmax(0,1fr) auto}#rul .rr .dt{display:block}}
+.full{grid-column:1/-1}
+.tf{position:relative;display:block;background:var(--fill);border:1px solid var(--div);border-radius:12px;min-height:56px;transition:border-color .15s,box-shadow .15s}
+.tf:hover{border-color:var(--mut)}
+.tf:focus-within{border-color:var(--prim);box-shadow:inset 0 0 0 1px var(--prim)}
+.tf>span{position:absolute;left:12px;right:12px;top:7px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-size:12px;line-height:16px;color:var(--mut);pointer-events:none}
+.tf:focus-within>span{color:var(--prim)}
+.tf input,.tf select{display:block;width:100%;border:0;background:transparent;color:var(--ink);font:16px Roboto,system-ui,sans-serif;padding:25px 12px 7px;min-height:54px;outline:0;appearance:none;-webkit-appearance:none;border-radius:0}
+.tf select{padding-right:34px;cursor:pointer}
+.tf select option{background:var(--card);color:var(--ink)}
+.tf.sel::after{content:"";position:absolute;right:10px;top:28px;width:14px;height:14px;background:var(--mut);clip-path:polygon(0 30%,100% 30%,50% 80%);pointer-events:none}
+.tf em{position:absolute;right:12px;bottom:9px;font-style:normal;color:var(--mut);font-size:16px;pointer-events:none}
+.tf.u input{padding-right:44px}
+.tf .us{position:absolute;right:4px;bottom:4px;width:auto;min-height:0;padding:4px 22px 4px 8px;font-size:16px;background:transparent}
+.tf .ua{position:absolute;right:8px;bottom:11px;width:10px;height:10px;background:var(--mut);clip-path:polygon(0 25%,100% 25%,50% 80%);pointer-events:none}
+.tf.dis{opacity:.5}
+.tf.uv input{padding-right:60px}.tf.uv em{right:30px}
+.upk{position:absolute;right:0;bottom:0;top:0;width:44px;opacity:0;cursor:pointer;padding:0!important;min-height:0!important}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tg label{border:1px solid var(--div);border-radius:999px;transition:background .15s,border-color .15s}
+.tg label:has(input:checked){border-color:var(--prim)}
+.tg label:hover{background:var(--fill)}.tg label:has(input:checked):hover{background:var(--primS)}
+.tg label{display:grid;place-items:center;min-height:56px;cursor:pointer;font-size:14px;font-weight:500;text-align:center;padding:4px;color:var(--ink)}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg label:has(input:checked){background:var(--primS);color:var(--infoInk)}
+.tg label:focus-within{outline:2px solid var(--prim);outline-offset:2px}
+#layBtn{display:grid;grid-template-columns:88px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--fill);border:1px solid var(--div);border-radius:12px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+#layBtn:hover{border-color:var(--mut)}#layBtn:focus-visible{outline:0;border-color:var(--prim);box-shadow:inset 0 0 0 1px var(--prim)}
+#layBtn small{display:block;font-size:12px;color:var(--mut)}
+#layBtn b{display:block;font-size:16px;font-weight:400}
+#layBtn i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:13px;color:var(--mut);line-height:1.35}
+#layBtn svg.ch{width:20px;height:20px;fill:var(--mut)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-size:16px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{position:relative;flex:none;width:36px;height:14px;border-radius:7px;background:var(--mut);opacity:.6}
+.sw i::after{content:"";position:absolute;top:-3px;left:-2px;width:20px;height:20px;border-radius:50%;background:#fafafa;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .15s}
+.sw input:checked+i{background:var(--prim);opacity:1}
+.sw input:checked+i::after{left:18px;background:var(--prim)}
+.sw input:focus-visible+i{outline:2px solid var(--prim);outline-offset:4px}
+.sub{font-size:14px;font-weight:500;color:var(--mut);margin:8px 0 -4px}
+.ex{border:1px solid var(--div);border-radius:12px;padding:0 12px}
+.ex summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary b{display:block;font-size:16px;font-weight:500}
+.ex summary small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.ex summary svg{flex:none;width:24px;height:24px;fill:var(--mut);transition:transform .15s}
+.ex[open] summary svg{transform:rotate(180deg)}
+.ex summary:focus-visible{outline:2px solid var(--prim);border-radius:12px}
+.ex>.g{padding:4px 0 16px}
+.g>.sw:not(.sm){padding:0 12px;background:var(--fill);border:1px solid var(--div);border-radius:12px;transition:border-color .15s}.g>.sw:not(.sm):hover{border-color:var(--mut)}.g>.sw:not(.sm):focus-within{border-color:var(--prim);box-shadow:inset 0 0 0 1px var(--prim)}
+.sw.sm{padding:0 4px}
+.sw.sf{position:relative;align-items:stretch;gap:0}.sw.sf i{position:absolute;right:12px;bottom:15px}.sw.sf .swt>b{padding-right:48px}.swt{flex:1;display:flex;flex-direction:column;min-width:0;padding:7px 0 6px}.swl{display:flex;align-items:center;font-size:12px;line-height:16px;color:var(--mut);white-space:nowrap}.swl .tipb{flex:none}.swt>b{margin-top:2px;font-weight:400;font-size:16px;line-height:19px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sw.sf:focus-within .swl{color:var(--prim)}
+@media(max-width:900px){.swl{white-space:normal;align-items:flex-start}.swl .mqw{white-space:normal;text-overflow:clip}.swl .mqi{display:inline}.swl .tipb{margin-top:-3px}}
+</style>
+<section class="card" id="in">
+<div class="hd"><h2><i data-ic="sliders"></i>Eingaben</h2><span class="hb"><button type="button" class="tbtn vlb"><i data-ic="tpl"></i>Vorlagen</button><button type="button" class="tbtn" id="rst"><i data-ic="reset"></i>Zurücksetzen</button></span></div>
+<form id="frm" autocomplete="off" class="g">
+<div class="tg full" role="radiogroup" aria-label="Stromart">
+<label><input type="radio" name="sys" id="s_dc" value="dc"><i data-ic="dc"></i>Gleichstrom</label>
+<label><input type="radio" name="sys" id="s_1" value="1" checked><i data-ic="ac"></i>Wechselstrom</label>
+<label><input type="radio" name="sys" id="s_3" value="3"><i data-ic="ac3"></i>Drehstrom</label>
+</div>
+<label class="tf u uv"><span>Spannung</span><input id="u" type="text" inputmode="decimal" autocomplete="off" min="1" step="any" value="230"><em>V</em><select id="up" class="upk" aria-label="Spannung wählen" tabindex="-1"></select><i class="ua"></i></label>
+<label class="tf u"><span>Leistung</span><input id="p" type="text" inputmode="decimal" autocomplete="off" min="0" step="any" placeholder="–"><select id="pu" class="us" aria-label="Einheit der Leistung" tabindex="-1"><option>W</option><option>kW</option><option>A</option></select><i class="ua"></i></label>
+<label class="tf u"><span>Kabellänge</span><input id="l" type="text" inputmode="decimal" autocomplete="off" min="0" step="any" placeholder="–"><em>m</em></label>
+<label class="tf u"><span>Max. Spannungsfall</span><input id="dv" type="text" inputmode="decimal" autocomplete="off" min="0.1" max="20" step="0.1" value="4"><em>%</em></label>
+<button type="button" id="layBtn" class="full" aria-haspopup="dialog"></button>
+<input type="hidden" id="lay" value="31">
+<details class="full ex" id="ex">
+<summary><span><b><i data-ic="gear"></i>Erweitert</b><small id="exs"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.58L12 13.17L16.59 8.58L18 10L12 16L6 10Z"/></svg></summary>
+<div class="g">
+<label class="tf u"><span>Vorbelastung</span><input id="pre" type="text" inputmode="decimal" autocomplete="off" min="0" max="20" step="0.1" value="0"><em>%</em></label>
+<label class="tf" id="cosw"><span>Leistungsfaktor cos φ</span><input id="cos" type="text" inputmode="decimal" autocomplete="off" min="0.1" max="1" step="0.01" value="1"></label>
+<label class="tf sel"><span>Leiter</span><select id="mat"><option value="cu">Kupfer</option><option value="al">Aluminium</option></select></label>
+<label class="tf sel"><span>Leiteraufbau</span><select id="cls"><option value="5">Feindrähtig (Klasse 5)</option><option value="2">Ein-/mehrdrähtig (Klasse 1/2)</option></select></label>
+<label class="tf sel"><span>Leitertemperatur</span><select id="tl"><option value="a">Automatisch</option><option value="20">20 °C</option><option value="30">30 °C</option><option value="50">50 °C</option><option value="70" selected>70 °C</option></select></label>
+<label class="tf sel"><span id="ambL">Umgebungstemperatur</span><select id="amb"></select></label>
+<label class="tf sel full" id="grpw"><span>Häufung</span><select id="grp"></select></label>
+<label class="sw sf"><span class="swt"><span class="swl"><span class="mqw"><span class="mqi">Reaktanz</span></span></span><b id="xrv">Aus</b></span><input type="checkbox" id="xr" checked><i></i></label>
+<label class="sw sf"><span class="swt"><span class="swl"><span class="mqw"><span class="mqi">Querschnitte manuell</span></span></span><b id="qmv">Aus</b></span><input type="checkbox" id="qmm"><i></i></label>
+<label class="tf sel" id="qaw" hidden><span>Querschnitt von</span><select id="qa"></select></label>
+<label class="tf sel" id="qbw" hidden><span>Querschnitt bis</span><select id="qb"></select></label>
+</div>
+</details>
+</form>
+</section>
+<style>
+[hidden]{display:none!important}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px;flex:none;display:inline-block}
+h2 .ic{width:22px;height:22px;vertical-align:-3px;margin-right:8px;color:var(--prim)}
+.tg label{display:flex!important;align-items:center;justify-content:center;gap:0}
+.tg .ic{width:20px;height:20px}
+@media(max-width:600px){.tg label{flex-direction:column;gap:2px;font-size:13px;min-height:56px}.tg .ic{margin-right:0}.uk .tf{width:150px}}
+.hd h3{white-space:nowrap}
+.kv span .ic{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+.ch2 .ic{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.sub .ic{color:var(--mut)}
+.ex summary b .ic{width:15px;height:15px;margin-right:5px;vertical-align:-2px}
+.qsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.qsel .full{grid-column:1/-1}
+.sw.sm{min-height:40px;font-size:14px;color:var(--mut)}.sw.sm .ic{width:16px;height:16px;color:var(--mut)}.qsel{row-gap:8px}
+.tg2{grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch}
+@media(max-width:600px){.qsel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--div)}
+.rul{display:grid;gap:10px}
+.rul{gap:14px!important}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;font-size:15px}
+.rr .trk{grid-column:1/-1}
+.rr>b{font-weight:500;white-space:nowrap}
+.trk{position:relative;height:20px;background:var(--fill);border-radius:999px}
+.bar.cl{border-radius:999px 0 0 999px}
+.bar{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:999px}
+.rr.sel .bar{background:var(--resB)}
+.rr.nc .bar{background:var(--warn);opacity:.55}
+.rr.nc.sel .bar{opacity:1}
+.rr.sel>b,.rr.sel .t{color:var(--res)}
+.mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.rr .t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rr.no{color:var(--mut)}
+.rr.no .t{color:var(--warn)}
+.axis{margin-top:6px}#ax{position:relative;height:16px}#ax span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}#ax span:first-child{transform:none}#ax span:last-child{transform:translateX(-100%)}
+</style>
+<section class="card rcol" id="bars" aria-live="polite">
+<div class="hd"><h2><i data-ic="calc"></i>Berechnung<span class="ms" id="miss"></span></h2></div>
+<div class="res"><div class="st"><b id="rA">–</b><span id="rS"></span><span class="ch2" id="rC"></span></div><div class="kv kvx" id="kvx"></div><div class="kv" id="kv"></div></div>
+<div id="axm"></div><div class="rul" id="rul"></div>
+<div class="axis"><div id="ax"></div></div>
+<div class="uk">
+<div class="hd"><h3><i data-ic="swap"></i>Umkehrrechnung</h3><label class="tf sel"><span>Querschnitt</span><select id="qu"></select></label></div>
+<div class="kv" id="ukv"></div>
+</div>
+</section>
+</main>
+<style>
+.vdl{width:min(560px,100%)}
+.vls{display:flex;gap:8px;align-items:center;padding:8px 24px 12px;border-bottom:1px solid var(--div)}.vls .tf{flex:1}
+.pbtn{font:500 14px Roboto,system-ui,sans-serif;background:var(--prim);color:var(--onP);border:0;border-radius:999px;padding:0 20px;min-height:48px;cursor:pointer;flex:none}.pbtn:hover{filter:brightness(1.08)}.pbtn:focus-visible{outline:2px solid var(--prim);outline-offset:2px}
+#vll{overflow:auto;padding:8px 0;flex:1;min-height:120px}
+.vli{display:flex;align-items:center;gap:4px;padding-right:12px;animation:fin .25s ease-out both;animation-delay:calc(var(--i,0)*30ms)}
+.vli.on{background:var(--fill);background:color-mix(in srgb,var(--prim) 10%,var(--card))}
+.vlo{flex:1;text-align:left;background:none;border:0;padding:10px 24px;color:var(--ink);font:inherit;cursor:pointer;border-radius:0 12px 12px 0}
+.vlo:hover{background:var(--fill)}.vlo:focus-visible{outline:2px solid var(--prim);outline-offset:-2px}
+.vlo b{display:block;font-size:16px;font-weight:500}.vlo span{display:block;font-size:13px;color:var(--mut)}
+.vld{width:44px;height:44px;flex:none;border:0;background:none;border-radius:50%;color:var(--mut);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}.vld .ic{margin:0}.vld:hover{background:var(--fill);color:var(--err)}.vld.cf{background:var(--err);color:#fff}
+.vle{padding:16px 24px;margin:0;color:var(--mut)}
+.vlf{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 16px 16px 24px;border-top:1px solid var(--div)}.vlm{flex:1;font-size:13px;color:var(--mut);min-width:120px}
+</style>
+<div id="vl" class="pk2">
+<div class="dlg vdl" role="dialog" aria-modal="true" aria-labelledby="vlt">
+<div class="dh"><h2 id="vlt">Vorlagen</h2><button type="button" class="ib" id="vlx" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12Z"/></svg></button></div>
+<div class="vls"><label class="tf"><span>Aktuelle Eingaben speichern als</span><input id="vln" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="z. B. Wallbox 11 kW"></label><button type="button" class="pbtn" id="vlsv">Speichern</button></div>
+<div id="vll"></div>
+<div class="vlf"><span id="vlm" class="vlm" aria-live="polite"></span><button type="button" class="tbtn" id="vlex"><i data-ic="dl"></i>Exportieren</button><button type="button" class="tbtn" id="vlim"><i data-ic="ul"></i>Importieren</button><input type="file" id="vlf" accept=".json,application/json" hidden></div>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<div id="menu" role="listbox"></div>
+<footer class="ft"><button type="button" class="tbtn" id="infb"><i data-ic="book"></i>Berechnungsgrundlagen</button><div>Version 1.59 · erstellt von Sebastian Klaus</div></footer>
+<div id="inf" class="pk2">
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="inft">
+<div class="dh"><h2 id="inft">Berechnungsgrundlagen</h2><button type="button" class="ib" id="infx" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12Z"/></svg></button></div>
+<div class="ib2">
+<h3>Betriebsstrom</h3>
+<p>Gleichstrom: I = P / U · Wechselstrom: I = P / (U · cos φ) · Drehstrom: I = P / (√3 · U · cos φ)</p>
+<h3>Spannungsfall</h3>
+<p>ΔU = k · L · I · (R′<sub>θ</sub> · cos φ + X′ · sin φ), k = 2 bei Gleich- und Wechselstrom, k = √3 bei Drehstrom (Außenleiterspannung).<br>ΔU % = ΔU / U · 100. Für die Leitung steht der zulässige Gesamtwert abzüglich der Vorbelastung zur Verfügung.<br>Spannungsfall in Verbraucheranlagen: DIN VDE 0100-520, Abschnitt 525. Hauptstromversorgung: VDE-AR-N 4100 (TAR Niederspannung).</p>
+<h3>Leiterwiderstand</h3>
+<p>R′<sub>θ</sub> = R′<sub>20</sub> · (1 + α · (θ − 20 °C)) mit R′<sub>20</sub> nach DIN EN 60228 (IEC 60228), Höchstwerte für blanke Leiter: Kupfer Klasse 5 (feindrähtig) oder Klasse 1/2 (ein-/mehrdrähtig), Aluminium Klasse 2 ab 10 mm², darunter κ = 35 m/(Ω·mm²). α = 0,00393 1/K (Cu) bzw. 0,00403 1/K (Al).<br>Leitertemperatur Standard 70 °C (zulässige Betriebstemperatur PVC, sichere Seite). Automatisch: θ = θ<sub>U</sub> + (70 °C − θ<sub>U</sub>) · (I<sub>b</sub> / I<sub>z</sub>)²; ohne hinterlegte Belastbarkeit 70 °C.<br>Reaktanz X′ je Querschnitt (Standard ein, wirkt nur bei cos φ unter 1): 0,111 Ω/km bei 0,75 mm², 0,094 bei 2,5 mm², 0,078 bei 10 mm², 0,074 bei 25 mm², 0,072 bei 70 mm², 0,0754 bei 150 mm², dazwischen logarithmisch interpoliert (typische Werte mehradriger Kabel, abgeglichen mit einer gängigen Rechner-App).</p>
+<h3>Strombelastbarkeit</h3>
+<p>I<sub>z</sub> = I<sub>r</sub> · f<sub>Temperatur</sub> · f<sub>Häufung</sub>. I<sub>r</sub> nach DIN VDE 0298-4:2013-06, Tabelle 3 (Verlegearten A1, A2, B1, B2, C) und Tabelle 4 (D, E): Kupfer, PVC-Isolierung, Betriebstemperatur 70 °C, Umgebung 30 °C Luft bzw. 20 °C Erdreich. 2 belastete Adern bei Gleich- und Wechselstrom, 3 bei Drehstrom.<br>Umrechnungsfaktoren nach DIN VDE 0298-4:2013-06: Umgebungstemperatur Luft Tabelle 17; Häufung Tabelle 21 (gebündelt, einlagig an Wand oder unter der Decke) und Tabelle 22 (ungelochte und gelochte Kabelrinnen, Kabelpritschen). Die Faktoren für die Erdbodentemperatur sind in DIN VDE 0298-4 und IEC 60364-5-52 identisch.<br>Zuordnung der Verlegearten (Nummern): DIN VDE 0298-4, Tabelle 9.</p>
+
+
+
+
+
+
+<h3>Umkehrrechnung</h3>
+<p>Max. Länge aus dem Spannungsfall. Max. Strom = kleinster Wert aus Spannungsfall bei gegebener Länge und I<sub>z</sub>.</p>
+<h3>Grenz- und Richtwerte</h3>
+<p>Spannungsfall Hausanschluss bis Zähler (VDE-AR-N 4100): 0,5 % bis 100 kVA, 1 % bis 250 kVA, 1,25 % bis 400 kVA, 1,5 % darüber.<br>Spannungsfall Zähler bis Verbraucher (DIN 18015-1): 3 %. Hausanschluss bis Verbraucher (DIN VDE 0100-520): 4 %. Kleinspannungsbeleuchtung (DIN VDE 0100-715): 5 %.<br>Zulässige Leitertemperatur: PVC 70 °C, VPE 90 °C im Betrieb.</p>
+<h3>Mindestquerschnitt</h3>
+<p>Ab 230 V (über Kleinspannung, also über 50 V AC bzw. 120 V DC) mindestens 1,5 mm² Kupfer für feste Verlegung nach DIN VDE 0100-520, Tabelle 52.2. Darunter ab 0,5 mm². Reicht rechnerisch ein kleinerer Querschnitt, zeigt die Berechnung z. B. „Mindestquerschnitt bei 230 V: 1,5 mm²“.</p>
+<h3>Nicht berücksichtigt</h3>
+<p>Belastbarkeit unter 1,5 mm², für Aluminium und für direkte Erdverlegung (Verlegearten 72, 73; DIN VDE 0276-603) — dort nur Spannungsfall, Anzeige „nicht geprüft“. Absicherung (Überlastschutz, Abschaltbedingung, Schaltvermögen, Selektivität), Kurzschlussfestigkeit (k² · S² ≥ I² · t), Fehlerstrom-Schutzeinrichtungen, Oberschwingungen und belasteter Neutralleiter, Mindestquerschnitte, Häufung über 20 Stromkreise (gebündelt) bzw. über 9 Kabel (andere Anordnungen), VPE-Isolierung (90 °C).</p>
+<h3>Änderungsverlauf</h3>
+<p>1.59 Info-Symbole am Handy einheitlich oben rechts im Feld, Auswahlpfeile auf Höhe des Werts, Ströme und Spannungen einheitlich mit zwei Nachkommastellen, „Iz zu klein“ in Kupfer statt Rot<br>
+1.58 Hinweis „Mindestquerschnitt bei 230 V: 1,5 mm²“, Wort „Maßgebend“ entfernt<br>
+1.57 Reaktanz je Querschnitt und standardmäßig eingeschaltet<br>
+1.56 Leiterwiderstand nach DIN EN 60228 (Klasse 5 oder 1/2), Leitertemperatur standardmäßig 70 °C, Spannung am Ende, kleine Werte mit zwei Nachkommastellen<br>
+1.55 Design-Umschalter mit Rahmen und rechtsbündig<br>
+1.54 Über Grenzwert in Kupfer statt Rot, übrige Balken neutral, ruhigere Stromart-Auswahl, Verlegeart-Bilder im dunklen Design hell auf dunkel, Umkehrrechnung als Liste, Warnsymbol bei Warnwerten<br>
+1.53 Vierte Farbe Messing für wichtige Ergebnisse (Querschnitt, gewählter Balken, Reicht bis, Reserve), Petrol nur noch für die Bedienung, Eingabefelder wieder einheitlich<br>
+1.52 Wichtige Werte hervorgehoben: Querschnitt in Petrol, „Reicht bis“ und „Reserve“ auf Petrol-Fläche, Nebenwerte als ruhige Liste, Leistung und Kabellänge als Hauptfelder<br>
+1.51 „Reserve“ in Kupfer, wenn weniger als 10 % der Kabellänge übrig sind<br>
+1.50 Kopfzeile am Handy zweizeilig, „Reicht bis“ und „Reserve“ hervorgehoben, Kabellänge im Diagramm beschriftet, kürzere Beschriftungen der Umkehrrechnung<br>
+1.49 Absicherung vorerst entfernt, nur noch Querschnittsberechnung ohne Tabs<br>
+1.48 Symbole bei Vorlagen und Zurücksetzen auch am Handy<br>
+1.47 Vorlagen und Zurücksetzen am Handy neben „Eingaben“<br>
+1.46 Leistung am Desktop beim Öffnen ausgewählt, Beschriftung „Querschnitte manuell“ am Handy zweizeilig<br>
+1.45 Schalter Reaktanz und Querschnitte im Design der übrigen Felder, Felder von/bis erscheinen sofort<br>
+1.44 Diagramm am Desktop ±2 Stufen, manuelle Querschnittswahl unter „Erweitert“, Drucken entfernt<br>
+1.43 Eigenes App-Symbol für helles und dunkles Design<br>
+1.42 Vorlagen mit Export/Import, Drucken als PDF, Animationen, mitlaufendes Ergebnis und breiteres Diagramm am Desktop, Enter springt zum nächsten leeren Pflichtfeld<br>
+1.41 Am Desktop zweispaltig: links Eingaben, rechts Ergebnis und Diagramm<br>
+   1.40 App-Symbol in der Kopfzeile<br>
+   1.39 Neues App-Symbol<br>
+   1.38 Farbschema Petrol und Kupfer, Umschalter hell/dunkel neben der Überschrift<br>
+   1.33–1.37 Eigenes Auswahlmenü, einheitliches Design aller Felder und Chips, U0 bei Drehstrom als Nennwert 230 V, Fehler behoben: Schalter am Handy, erster Klick auf die Verlegeart nach einer Eingabe<br>
+1.32 Tab Absicherung mit Zurücksetzen und leerer Anzeige, Normbezüge geprüft, weitere Häufungsstufen<br>
+1.28–1.31 Info-Symbole am Handy, Lauftext, Name „Elektro-Rechner“<br>
+1.27 Grenz- und Richtwerte<br>
+1.26 Dezimalkomma in allen Zahlenfeldern<br>
+1.23–1.25 Info beim Mauszeiger<br>
+1.21–1.22 Tab Absicherung: Selektivität, Schaltvermögen, Charakteristiken K und Z<br>
+1.19–1.20 Bedienung mit Tabulator und Enter<br>
+1.18 Manuelle Querschnittswahl als Schalter<br>
+1.13–1.17 Pflichtfelder markiert, Hinweis auf fehlende Eingaben, einheitliche Optik<br>
+1.11–1.12 Symbole<br>
+1.9–1.10 Spannungsauswahl, Korrektur beim Wechsel der Stromart<br>
+1.6–1.8 Leeres Formular beim Öffnen, Zurücksetzen, Spannungsfall 4 %<br>
+1.4–1.5 Mindestquerschnitt nach Spannung, Kopieren entfernt<br>
+1.2–1.3 Warnung In &lt; Ib, überarbeitete Verlegeart-Bilder<br>
+1.0–1.1 Erste Version mit Berechnungsgrundlagen</p>
+<h3>Hinweis</h3>
+<p>Planungshilfe. Ersetzt nicht die Bemessung und Prüfung durch eine Elektrofachkraft nach den gültigen Normen.</p>
+</div>
+</div>
+</div>
+<style>
+#pk,.pk2{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:24px}
+#pk.open,.pk2.open{display:flex}
+.ib2{overflow:auto;padding:4px 24px 24px;font-size:14px;line-height:1.55}
+.ib2 h3{font-size:16px;font-weight:500;margin:16px 0 4px}
+.ib2 p{margin:0;color:var(--ink)}
+.ft .tbtn{margin-bottom:4px}
+.dlg{background:var(--card);border-radius:24px;width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:600px){#pk,.pk2{padding:0}.dlg{border-radius:0;height:100%;width:100%}}
+.dh{display:flex;align-items:center;gap:8px;padding:12px 12px 4px 24px}
+.dh h2{flex:1;margin:0;font-size:22px;font-weight:400}
+.ib{width:48px;height:48px;display:grid;place-items:center;border:0;background:transparent;border-radius:50%;cursor:pointer}
+.ib svg{width:24px;height:24px;fill:var(--ink)}
+.ib:focus-visible{outline:2px solid var(--prim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 24px 12px;border-bottom:1px solid var(--div)}
+.chips button{font:500 14px Roboto,system-ui,sans-serif;min-height:36px;padding:4px 16px;border-radius:999px;border:1px solid var(--div);background:transparent;color:var(--ink);cursor:pointer}
+.chips button:hover{background:var(--fill)}
+.chips button.on{background:var(--prim);border-color:var(--prim);color:var(--onP)}
+#pkl{overflow:auto;padding:8px 0 16px}
+#pkl button{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start;width:100%;text-align:left;background:transparent;border:0;padding:12px 24px;color:var(--ink);font:inherit;cursor:pointer}
+#pkl button:hover{background:var(--fill)}
+#pkl button.on{background:var(--fill);background:color-mix(in srgb,var(--prim) 10%,var(--card))}#pkl button.on b{color:var(--prim)}
+#pkl button:focus-visible{outline:2px solid var(--prim);outline-offset:-2px}
+#pkl b{display:block;font-size:16px;font-weight:500;margin-bottom:2px}
+#pkl span span{font-size:14px;color:var(--mut)}
+</style>
+<div id="pk">
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pkt">
+<div class="dh"><h2 id="pkt">Verlegeart</h2><button type="button" class="ib" id="pkx" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12Z"/></svg></button></div>
+<div class="chips" id="pkf"></div>
+<div id="pkl"></div>
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const WIDE=matchMedia('(min-width:901px)');
+const AS=[0.5,0.75,1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+const IZ2={A1:[15.5,19.5,26,34,46,61,80,99,119,151,182,210,240,273,321],A2:[15.5,18.5,25,32,43,57,75,92,110,139,167,192,219,248,291],B1:[17.5,24,32,41,57,76,101,125,151,192,232,269,300,341,400],B2:[16.5,23,30,38,52,69,90,111,133,168,201,232,258,294,344],C:[19.5,27,36,46,63,85,112,138,168,213,258,299,344,392,461],E:[22,30,40,51,70,94,119,148,180,232,282,328,379,434,514],D:[22,29,37,46,60,78,99,119,140,173,204,231,261,292,336]};
+const IZ3={A1:[13.5,18,24,31,42,56,73,89,108,136,164,188,216,245,286],A2:[13,17.5,23,29,39,52,68,83,99,125,150,172,196,223,261],B1:[15.5,21,28,36,50,68,89,110,134,171,207,239,262,296,346],B2:[15,20,27,34,46,62,80,99,118,149,179,206,225,255,297],C:[17.5,24,32,41,57,76,96,119,144,184,223,259,299,341,403],E:[18.5,25,34,43,60,80,101,126,153,196,238,276,319,364,430],D:[18,24,30,38,50,64,82,98,116,143,169,192,217,243,280]};
+const FT={10:1.22,15:1.17,20:1.12,25:1.06,30:1,35:.94,40:.87,45:.79,50:.71};
+const SF={10:1.1,15:1.05,20:1,25:.95,30:.89,35:.84,40:.77};
+const GR={
+bund:{t:'Stromkreise',v:{1:1,2:.8,3:.7,4:.65,5:.6,6:.57,7:.54,8:.52,9:.5,12:.45,16:.41,20:.38}},
+wall:{t:'Kabel',v:{1:1,2:.85,3:.79,4:.75,5:.73,6:.72,7:.72,8:.71,9:.7}},
+ceil:{t:'Kabel',v:{1:.95,2:.81,3:.72,4:.68,5:.66,6:.64,7:.63,8:.62,9:.61}},
+trayU:{t:'Kabel',v:{1:.97,2:.84,3:.78,4:.75,9:.68}},
+trayP:{t:'Kabel',v:{1:1,2:.88,3:.82,4:.79,6:.76,9:.73}},
+ladder:{t:'Kabel',v:{1:1,2:.87,3:.82,4:.8,6:.79,9:.78}},
+none:{t:'',v:{1:1}}
+};
+const VA=[
+['2','2','A2','Mehradriges Kabel im Schutzrohr in einer wärmegedämmten Wand','insC','bund'],
+['3','3','A1','Mehradriges Kabel direkt in einer wärmegedämmten Wand','ins','bund'],
+['5','5','B2','Mehradriges Kabel im Rohr auf einer Holz- oder Mauerwerkswand, Abstand unter 0,3 × Rohrdurchmesser','conW','bund'],
+['8','8','B2','Mehradrige Kabel im Kabelkanal (auch Mehrfachkanal) an einer Holz- oder Mauerwerkswand, waagerecht oder senkrecht','duct','bund'],
+['11','11','B2','Mehradriges Kabel im abgehängten Kabelkanal','susp','bund'],
+['15','15','A1','Aderleitungen im Schutzrohr oder ein- bzw. mehradriges Kabel im Türrahmen','door','bund'],
+['16','16','A1','Aderleitungen im Schutzrohr oder ein- bzw. mehradriges Kabel im Fensterrahmen','win','bund'],
+['20','20','C','Kabel an einer Holz- oder Mauerwerkswand befestigt, Abstand unter 0,3 × Kabeldurchmesser','clip','wall'],
+['21','21','C','Kabel direkt unter einer Holz- oder Mauerwerksdecke befestigt','ceil','ceil'],
+['22','22','E','Kabel mit Abstand zu einer Decke','ceilS','bund'],
+['30','30','C','Kabel auf ungelochter Kabelrinne (geschlossene Pritsche), waagerecht oder senkrecht','trayU','trayU'],
+['31','31','E','Mehradriges Kabel auf Lochblech bzw. gelochter Kabelwanne, waagerecht oder senkrecht','trayP','trayP'],
+['32','32','E','Mehradrige Kabel an Halterungen oder auf Gitterrinne, waagerecht oder senkrecht','mesh','ladder'],
+['33','33','E','Mehradriges Kabel mit Abstand über 0,3 × Kabeldurchmesser zur Wand','spaced','bund'],
+['34','34','E','Mehradriges Kabel auf Kabelpritsche','ladder','ladder'],
+['35','35','E','Mehradriges Kabel an einem Tragseil aufgehängt oder mit eingebautem Tragseil','cat','bund'],
+['40a','40','B2','Kabel im Gebäudehohlraum (1,5 De ≤ V < 5 De)','cavS','bund'],
+['40b','40','B1','Kabel im Gebäudehohlraum (5 De ≤ V < 20 De)','cavL','bund'],
+['42a','42','B2','Kabel im Schutzrohr im Gebäudehohlraum (1,5 De ≤ V < 20 De)','cavCS','bund'],
+['42b','42','B1','Kabel im Schutzrohr im Gebäudehohlraum (V ≥ 20 De)','cavCL','bund'],
+['44a','44','B2','Kabel in einer Kabelführung im Gebäudehohlraum (1,5 De ≤ V < 20 De)','cavDS','bund'],
+['44b','44','B1','Kabel in einer Kabelführung im Gebäudehohlraum (V ≥ 20 De)','cavDL','bund'],
+['46a','46','B2','Kabel in Kabelkanälen aus Mauerwerk, höchstens 2 K·m/W (1,5 De ≤ V < 20 De)','masDS','bund'],
+['46b','46','B1','Kabel in Kabelkanälen aus Mauerwerk, höchstens 2 K·m/W (V ≥ 20 De)','masDL','bund'],
+['47a','47','B2','Kabel im Deckenhohlraum oder Doppelboden (1,5 De ≤ V < 5 De)','floorS','bund'],
+['47b','47','B1','Kabel im Deckenhohlraum oder Doppelboden (5 De ≤ V < 50 De)','floorL','bund'],
+['51','51','B2','Mehradriges Kabel im bündigen Kabelkanal im Boden','fduct','bund'],
+['53','53','B2','Mehradrige Kabel in bündigen Kabelkanälen','wduct','bund'],
+['56','56','B1','Kabel im offenen oder belüfteten Kabelkanal, waagerecht oder senkrecht','open','bund'],
+['57','57','C','Kabel direkt im Mauerwerk, höchstens 2 K·m/W','mas','bund'],
+['58','58','C','Kabel direkt im Mauerwerk, höchstens 2 K·m/W, mit zusätzlichem mechanischem Schutz','masP','bund'],
+['60','60','B2','Mehradrige Kabel im Schutzrohr im Mauerwerk','masC','bund'],
+['70','70','D1','Mehradriges Kabel im Schutzrohr oder Kabelkanal im Erdreich','soilC','none'],
+['72','72','D2','Ein- oder mehradrige Mantelleitungen direkt im Erdreich','soil','none'],
+['73','73','D2','Kabel direkt im Erdreich mit zusätzlichem mechanischem Schutz','soilP','none']
+];
+const REFS=['A1','A2','B1','B2','C','E','D1','D2'];
+const K=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#222" stroke-width="1.4"/><circle cx="${x}" cy="${y-r*.4}" r="${r*.26}" fill="none" stroke="#222"/><circle cx="${x-r*.38}" cy="${y+r*.25}" r="${r*.26}" fill="none" stroke="#222"/><circle cx="${x+r*.38}" cy="${y+r*.25}" r="${r*.26}" fill="none" stroke="#222"/>`;
+const R=(x,y,w,h,f='#fff',sw=1.4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#222" stroke-width="${sw}"/>`;
+const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#222" stroke-width="1.6"/>`;
+const P=(d,e='')=>`<path d="${d}" fill="none" stroke="#222" stroke-width="1.6" ${e}/>`;
+const H='url(#ph)',G='url(#pg)',W='url(#pw)';
+const wall=R(12,4,10,64,H,1);
+const tray=plate=>wall+plate+'<path d="M22 50H58L22 64Z" fill="#222"/>'+K(36,39,7)+K(52,39,7)+K(68,39,7);
+const soil=R(12,6,96,62,G,1)+R(12,6,96,12)+P('M12 18Q36 12 60 18T108 18');
+const vdim=(y1,y2)=>P(`M104 ${y1}V${y2}M100 ${y1}H108M100 ${y2}H108`,'stroke-width="1"')+`<text x="109" y="${(y1+y2)/2+3}" font-size="9" fill="#222">V</text>`;
+const cav=(y,h)=>R(12,4,86,64,G,1)+R(24,y,62,h)+vdim(y,y+h);
+const PIC={
+ins:R(34,6,52,60,W,1)+P('M34 6V66M86 6V66')+K(60,36,9)+'<text x="90" y="40" font-size="9" fill="#222">Raum</text>',
+insC:R(34,6,52,60,W,1)+P('M34 6V66M86 6V66')+C(60,36,14)+K(60,38,8)+'<text x="90" y="40" font-size="9" fill="#222">Raum</text>',
+conW:wall+C(38,36,15)+K(38,38,8),
+duct:wall+R(22,12,46,48)+P('M22 36H68')+P('M68 12V60','stroke-width="3"')+K(40,24,8)+K(40,48,8),
+susp:R(20,2,80,8,H,1)+P('M60 10V24')+R(44,24,32,40)+K(60,54,7),
+door:R(2,30,30,12,H,1)+R(88,30,30,12,H,1)+C(36,36,5)+C(84,36,5)+P('M36 36L74 10','stroke-width="2.4"')+P('M84 36A48 48 0 0 0 74 10','stroke-width="1" stroke-dasharray="3 3"'),
+win:R(2,30,30,12,H,1)+R(88,30,30,12,H,1)+C(36,36,5)+C(84,36,5)+P('M41 32H79M41 40H79')+P('M41 30V42M79 30V42'),
+clip:wall+K(34,36,11)+P('M22 24H34A12 12 0 0 1 34 48H22'),
+ceil:R(20,4,80,8,H,1)+K(60,26,12)+P('M44 12V28A16 16 0 0 0 76 28V12'),
+ceilS:R(20,4,80,8,H,1)+P('M47 12V38M73 12V38')+K(60,46,12)+P('M47 38A13 13 0 0 0 73 38'),
+trayU:tray(P('M22 48H108V40','stroke-width="2.4"')),
+trayP:tray(P('M22 48H108V40','stroke-width="2.4" stroke-dasharray="5 3"')),
+mesh:tray(R(22,45,86,6,G,1.4)),
+spaced:wall+P('M22 36H40')+K(54,36,11)+P('M40 30V42'),
+ladder:P('M42 4V68M78 4V68')+P('M42 12H78M42 28H78M42 44H78M42 60H78','stroke-width="1"')+P('M52 4V68M60 4V68M68 4V68','stroke-width="4" stroke="#555"'),
+cat:P('M8 14H112')+P('M60 14L50 32M60 14L70 32')+K(60,42,12),
+cavS:cav(26,20)+K(40,38,7),
+cavL:cav(10,52)+K(40,54,7),
+cavCS:cav(22,28)+C(42,36,12)+K(42,38,6),
+cavCL:cav(8,56)+C(42,50,12)+K(42,52,6),
+cavDS:cav(22,28)+R(32,28,26,16)+K(45,36,6),
+cavDL:cav(8,56)+R(32,42,26,16)+K(45,50,6),
+masDS:R(12,10,86,52,G,1)+R(28,28,44,18)+K(44,38,7)+vdim(28,46),
+masDL:R(12,4,86,64,G,1)+R(28,12,44,48)+K(44,50,7)+vdim(12,60),
+floorS:R(10,14,88,12,G,1)+R(10,46,88,12,G,1)+K(54,38,7)+vdim(26,46),
+floorL:R(10,2,88,10,G,1)+R(10,58,88,10,G,1)+K(54,50,7)+vdim(12,58),
+fduct:R(10,22,100,36,H,1)+R(42,22,36,24)+K(60,36,8)+P('M38 22H82','stroke-width="2.4"'),
+wduct:R(44,4,32,64,H,1)+R(50,8,20,18)+R(50,28,20,18)+R(50,48,20,18)+K(60,57,6)+'<text x="53" y="20" font-size="7" fill="#222">TV</text><text x="52" y="40" font-size="7" fill="#222">TEL</text>',
+open:R(14,12,92,52,H,1)+R(28,18,64,40,'#fff',0)+P('M28 18V58H92V18')+P('M28 18H92','stroke-width="3" stroke-dasharray="4 3"')+K(60,42,12),
+mas:R(42,6,36,60,G,1)+K(60,36,10),
+masP:R(42,6,36,60,G,1)+K(60,36,10)+P('M46 20V52','stroke-width="3"'),
+masC:R(30,6,60,60,G,1)+C(60,36,16)+K(60,40,8),
+soilC:soil+C(60,46,15)+K(60,50,8),
+soil:soil+K(60,48,9),
+soilP:soil+K(60,52,8)+P('M46 50A14 14 0 0 1 74 50','stroke-width="3"')
+};
+const svg=k=>`<span class="pic"><svg viewBox="0 0 120 72" aria-hidden="true">${PIC[k]}</svg></span>`;
+const CHEV='<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.58L13.17 12L8.59 7.41L10 6L16 12L10 18Z"/></svg>';
+const FU=[0,6,10,13,16,20,25,32,35,40,50,63,80,100,125,160,200,250];
+const MAT={cu:{k:56,a:.00393},al:{k:35,a:.00403}};
+// Leiterwiderstand R20 in Ω/km nach DIN EN 60228 (Höchstwerte, blanke Leiter), Reihenfolge wie AS
+const R20={cu5:[39,26,19.5,13.3,7.98,4.95,3.3,1.91,1.21,.78,.554,.386,.272,.206,.161,.129,.106,.0801],cu2:[36,24.5,18.1,12.1,7.41,4.61,3.08,1.83,1.15,.727,.524,.387,.268,.193,.153,.124,.0991,.0754],al2:[null,null,null,null,null,null,null,3.08,1.91,1.2,.868,.641,.443,.32,.253,.206,.164,.125]};
+// Reaktanz X' in Ω/km je Querschnitt (mehradrige Kabel, abgeglichen mit Referenz-App), dazwischen logarithmisch interpoliert
+const XP=[[.75,.111],[2.5,.094],[10,.078],[25,.074],[70,.072],[150,.0754]];
+const XA=A=>{if(A<=XP[0][0])return XP[0][1]/1000;for(let i=1;i<XP.length;i++)if(A<=XP[i][0]){const[a0,x0]=XP[i-1],[a1,x1]=XP[i];return (x0+(x1-x0)*Math.log(A/a0)/Math.log(a1/a0))/1000}return XP[XP.length-1][1]/1000};
+const DEF={dc:24,1:230,3:400};
+const UP={dc:[12,24,48],1:[24,230],3:[400]};
+function fillUp(){const s=sysv(),u=nv('u'),l=UP[s];$('up').innerHTML=l.map(v=>`<option value="${v}">${v} V</option>`).join('')+'<option value="">Eigene Angabe</option>';$('up').value=l.includes(u)?String(u):''}
+const nf=(v,d=1)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const len=v=>v===Infinity?'∞':v>=1000?nf(v/1000,2)+' km':nf(v,v<100?1:0)+' m';
+const qs=a=>a.toLocaleString('de-DE',{maximumFractionDigits:2});
+const mm=a=>qs(a)+' mm²';
+const va=()=>VA.find(v=>v[0]===$('lay').value)||VA.find(v=>v[0]==='31');
+$('qa').innerHTML=$('qb').innerHTML=AS.map(a=>`<option value="${a}">${mm(a)}</option>`).join('');
+$('qa').value='1.5';$('qb').value='240';
+let gset='',aset='';
+function fillSel(){
+const v=va(),gk=v[5],soilM=v[2][0]==='D';
+if(gk!==gset){gset=gk;const t=GR[gk].v,cur=+$('grp').value||1,keys=Object.keys(t).map(Number);const nv=keys.find(x=>x>=cur)??keys[keys.length-1];
+$('grp').innerHTML=keys.map(g=>`<option value="${g}">${gk==='none'?'–':(g==1?'Einzeln':g+' '+GR[gk].t)+' ('+nf(t[g],2)+')'}</option>`).join('');$('grp').value=nv;$('grp').disabled=gk==='none';$('grpw').classList.toggle('dis',gk==='none')}
+const ak=soilM?'soil':'air';
+if(ak!==aset){const first=aset==='';aset=ak;const t=soilM?SF:FT,cur=first?+$('amb').value||0:0;
+$('amb').innerHTML=Object.keys(t).map(x=>`<option value="${x}">${x} °C (${nf(t[x],2)})</option>`).join('');
+$('amb').value=t[cur]?cur:(soilM?20:30);($('ambL').querySelector('.mqi')||$('ambL')).textContent=soilM?'Erdreichtemperatur':'Umgebungstemperatur';setTimeout(mq,0)}
+if($('layBtn').dataset.v!==v[0]){$('layBtn').dataset.v=v[0];$('layBtn').innerHTML=svg(v[4])+`<span><small>Verlegeart</small><b>${v[1]} · ${v[2]}</b><i>${v[3]}</i></span>`+CHEV}
+}
+$('qu').innerHTML='<option value="">Wie Ergebnis</option>'+AS.map(a=>`<option value="${a}">${mm(a)}</option>`).join('');
+const ids=['u','p','pu','cos','l','dv','mat','tl','lay','amb','grp','qa','qb','qu','pre','cls'];
+const sysv=()=>document.querySelector('input[name=sys]:checked').value;
+const nv=id=>{const v=$(id).value.trim().replace(',','.');return v===''?NaN:+v};
+const qmv=()=>$('qmm').checked?'m':'d';
+const save=()=>{try{const o={sys:sysv(),xr:$('xr').checked,ex:$('ex').open,qm:qmv()};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem('kq-v6',JSON.stringify(o))}catch(e){}};
+const load=()=>{try{let o=JSON.parse(localStorage.getItem('kq-v6')||'null');
+if(!o){o=JSON.parse(localStorage.getItem('kq-v5')||'null');if(o)delete o.xr}
+if(!o){o=JSON.parse(localStorage.getItem('kq-v4')||'null');if(o){delete o.tl;delete o.xr}}
+if(!o){o=JSON.parse(localStorage.getItem('kq-v3')||'null');if(o)delete o.tl}
+if(!o){o=JSON.parse(localStorage.getItem('kq-v2')||localStorage.getItem('kq-v1')||'null');if(o){delete o.lay;delete o.grp;delete o.amb;delete o.tl}}
+if(!o)return;
+if(o.lay&&VA.some(v=>v[0]===o.lay))$('lay').value=o.lay;fillSel();
+ids.forEach(i=>{if(o[i]!=null&&i!=='lay')$(i).value=o[i]});if($('s_'+o.sys))$('s_'+o.sys).checked=true;if(o.xr!=null)$('xr').checked=!!o.xr;$('ex').open=!!o.ex;if(o.qm==='m')$('qmm').checked=true}catch(e){}};
+const IC={
+dc:'<path d="M4 9H20"/><path d="M4 15H7M10.5 15H13.5M17 15H20"/>',
+ac:'<path d="M3 12C5.5 4 8.5 4 12 12S18.5 20 21 12"/>',
+ac3:'<text x="1" y="17" font-size="13" font-weight="500" fill="currentColor" stroke="none" font-family="Roboto,sans-serif">3</text><path d="M10 12C11.8 6.5 13.7 6.5 16 12S20.2 17.5 22 12"/>',
+dyn:'<path d="M4 20L14 10"/><path d="M16 3V7M14 5H18M19 10V13M17.5 11.5H20.5M9 3V6M7.5 4.5H10.5"/>',
+man:'<path d="M4 20H8L19 9L15 5L4 16Z"/><path d="M13 7L17 11"/>',
+flash:'<path d="M13 2L5 13H11L10 22L18 10H12Z"/>',
+gauge:'<path d="M4 17A8 8 0 1 1 20 17"/><path d="M12 14L16 9"/><circle cx="12" cy="14" r="1.2"/>',
+thermo:'<path d="M10 14V5A2 2 0 0 1 14 5V14A4 4 0 1 1 10 14Z"/><path d="M12 9V16"/>',
+heat:'<rect x="6" y="14" width="12" height="6" rx="1"/><path d="M3 17H6M18 17H21M8 11C7 9.5 9 8.5 8 7M12 11C11 9.5 13 8.5 12 7M16 11C15 9.5 17 8.5 16 7"/>',
+ruler:'<path d="M3 8H21V16H3Z"/><path d="M7 8V11M11 8V12M15 8V11M19 8V12"/>',
+reserve:'<path d="M4 12H16M12 8L16 12L12 16M20 6V18"/>',
+du:'<text x="0" y="18" font-size="17" font-weight="700" fill="currentColor" stroke="none" font-family="Roboto,sans-serif" textLength="24">ΔU</text>',
+ohm:'<path d="M5 19H9V17A7 7 0 1 1 15 17V19H19"/>',
+ik:'<circle cx="12" cy="12" r="9"/><path d="M13 6L8.5 13H12L11 18L15.5 11H12Z"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11V16M12 8V8.01"/>',
+warn:'<path d="M12 3L22 20H2Z"/><path d="M12 10V14M12 17V17.01"/>',
+sliders:'<path d="M4 6H13M17 6H20M4 12H7M11 12H20M4 18H15M19 18H20"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7H16M8 12H8.01M12 12H12.01M16 12H16.01M8 16H8.01M12 16H12.01M16 16H16.01"/>',
+gear:'<path d="M21.4 10.4L21.4 13.6L19.1 13.2L17.9 16.1L19.8 17.5L17.5 19.8L16.1 17.9L13.2 19.1L13.6 21.4L10.4 21.4L10.8 19.1L7.9 17.9L6.5 19.8L4.2 17.5L6.1 16.1L4.9 13.2L2.6 13.6L2.6 10.4L4.9 10.8L6.1 7.9L4.2 6.5L6.5 4.2L7.9 6.1L10.8 4.9L10.4 2.6L13.6 2.6L13.2 4.9L16.1 6.1L17.5 4.2L19.8 6.5L17.9 7.9L19.1 10.8Z"/><circle cx="12" cy="12" r="3"/>',
+fuse:'<rect x="5" y="8" width="14" height="8" rx="1"/><path d="M2 12H22"/>',
+cable:'<path d="M4.5 8V4M7.5 8V4"/><rect x="3" y="8" width="6" height="5" rx="1"/><path d="M6 13C6 20 18 20 18 13V4"/>',
+xsec:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="8.2" r="2.3"/><circle cx="8.7" cy="14" r="2.3"/><circle cx="15.3" cy="14" r="2.3"/>',
+swap:'<path d="M4 8H19M15 4L19 8L15 12M20 16H5M9 12L5 16L9 20"/>',
+reset:'<path d="M20 12A8 8 0 1 1 17.7 6.3"/><path d="M20 4V9H15"/>',
+book:'<path d="M12 6C10 4.5 6 4 3 5V19C6 18 10 18.5 12 20C14 18.5 18 18 21 19V5C18 4 14 4.5 12 6Z"/><path d="M12 6V20"/>',
+tpl:'<path d="M6 3H15L19 7V21H6Z"/><path d="M15 3V7H19M9 12H16M9 16H14"/>',
+print:'<path d="M7 9V3H17V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14H17V21H7Z"/>',
+del:'<path d="M4 7H20M9 7V4H15V7M6 7L7 20H17L18 7"/>',
+dl:'<path d="M12 4V15M7 10L12 15L17 10M5 20H19"/>',
+ul:'<path d="M12 15V4M7 9L12 4L17 9M5 20H19"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+document.querySelectorAll('i[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));
+const TIC=[['Betriebsstrom','flash'],['Belastbarkeit','gauge'],['Spannungsfall','du'],['Leitertemperatur','thermo'],['Verlust','heat'],['Reicht','ruler'],['Reserve','reserve'],['Zs','ohm'],['Ik1','ik'],['Ik','ik'],['Spannung','ac'],['Auslösestrom','flash'],['Schaltvermögen','fuse'],['Vorsicherung','fuse'],['Selektivität','swap'],['Max. Länge','ruler'],['Max. Strom','flash'],['Max. Leistung','cable'],['Abschaltung','fuse']];
+const tIc=l=>{const f=TIC.find(t=>l.startsWith(t[0]));return f?ic(f[1]):''};
+function decoC(){const c=$('rC'),t=c.textContent;if(!t)return;const w=c.classList.contains('bad')||/nicht|Kein|zu hoch|Vorbelastung/.test(t);c.innerHTML=ic(w?'warn':'info');c.append(t)}
+const kvh=a=>a.map(x=>`<div${x[2]?' class="w"':''}><b>${x[2]?ic('warn'):''}${x[0]}</b><span>${tIc(x[1])}${x[1]}</span></div>`).join('');
+const SYS={dc:'Gleichstrom',1:'Wechselstrom',3:'Drehstrom'};
+const CHR={5:'B',10:'C',20:'D',14:'K',3:'Z'};
+const GGS=[2,4,6,10,16,20,25,32,35,40,50,63,80,100,125,160,200,224,250,315,355,400,500,630];
+const ohm=z=>nf(z,z<10?2:1)+' Ω';
+const kw=P=>P>=1000?nf(P/1000,2)+' kW':nf(P,P<100?2:0)+' W';
+let C0=null;
+function setRA(t){const e=$('rA');if(e.textContent===t)return;e.textContent=t;e.classList.remove('pop');if(t!=='–'){void e.offsetWidth;e.classList.add('pop')}}
+function calc(){
+fillSel();fillUp();
+['u','p','l','dv'].forEach(i=>{$(i).closest('.tf').classList.toggle('req',!(nv(i)>0))});
+const sys=sysv(),U=nv('u'),pv=nv('p'),pu=$('pu').value,L=nv('l'),pct=nv('dv');
+const cos=sys==='dc'?1:Math.min(1,Math.max(.1,nv('cos')||1)),sin=Math.sqrt(1-cos*cos);
+// Absicherung entfernt (1.49, Code in der Projekt-Doku): In = 0, keine Abschaltbedingung
+const In=0,pre=Math.max(0,nv('pre')||0),zvS='',zv=0,fa=0;
+$('cosw').classList.toggle('dis',sys==='dc');$('cos').disabled=sys==='dc';
+const isGG=false;
+const absOn=sys!=='dc'&&In>0&&!isGG&&zvS!==''&&zv>=0;
+const absUse=sys!=='dc'&&In>0&&!isGG;
+// Kurzfassung der erweiterten Einstellungen
+const sm=[];
+if(pre)sm.push('Vorbelastung '+qs(pre)+' %');
+if(sys!=='dc'&&cos!==1)sm.push('cos φ '+nf(cos,2));
+sm.push($('mat').value==='al'?'Aluminium':'Kupfer');
+sm.push($('cls').value==='2'&&$('mat').value==='cu'?'Klasse 1/2':'');sm.push($('tl').value==='70'?'':$('tl').value==='a'?'Leitertemperatur automatisch':'Leiter '+$('tl').value+' °C');
+sm.push((va()[2][0]==='D'?'Erdreich ':'Umgebung ')+$('amb').value+' °C');
+{const g=($('grp').selectedOptions[0]?.textContent||'').split(' (')[0];if(g&&g!=='–')sm.push(g==='Einzeln'?'Einzeln verlegt':'Häufung '+g)}
+if(!$('xr').checked)sm.push('ohne Reaktanz');
+$('xrv').textContent=$('xr').checked?'Ein':'Aus';$('qmv').textContent=$('qmm').checked?'Ein':'Aus';['qaw','qbw'].forEach(i=>$(i).hidden=!$('qmm').checked);
+if($('qmm').checked){const qx=[+$('qa').value,+$('qb').value].sort((x,y)=>x-y);sm.push('Querschnitte '+qx.map(v=>String(v).replace('.',',')).join('–')+' mm²')}
+$('exs').textContent=sm.filter(Boolean).join(' · ');
+const r3=Math.sqrt(3),k=sys==='3'?r3:2,n=sys==='3'?3:2,pf=(sys==='3'?r3:1)*U*(sys==='dc'?1:cos);
+const U0=sys==='3'?(U>=100?Math.round(U/r3/10)*10:U/r3):U;
+const I=pu==='A'?pv:(pv*(pu==='kW'?1000:1))/pf;
+C0=null;
+const pctL=pct-pre;
+if(!(U>0&&I>0&&pct>0&&L>0)||pctL<=0){setRA('–');$('rS').textContent='';const miss=[['u','Spannung'],['p','Leistung'],['l','Kabellänge'],['dv','Max. Spannungsfall']].filter(([i])=>!(nv(i)>0)).map(x=>x[1]);
+$('rC').classList.remove('bad','inf');
+$('miss').innerHTML=miss.length?ic('info'):'';if(miss.length)$('miss').append('Fehlt: '+miss.join(', '));
+$('rC').textContent=!miss.length&&pctL<=0&&pct>0?'Vorbelastung ≥ zulässiger Spannungsfall':'';$('kv').innerHTML='';$('kvx').innerHTML='';$('rul').innerHTML='';$('ax').innerHTML='';$('axm').innerHTML='';$('ukv').innerHTML='';decoC();save();return}
+const m=MAT[$('mat').value],al=$('mat').value==='al',tl=$('tl').value;
+const x=$('xr').checked?1:0;
+const v=va(),ref=v[2],soilM=ref[0]==='D';
+const need=Math.max(I,In),amb=+$('amb').value;
+const ft=(soilM?SF:FT)[amb]*GR[v[5]].v[$('grp').value];
+const tab=ref==='D2'?null:(sys==='3'?IZ3:IZ2)[ref==='D1'?'D':ref];
+const dUmax=pctL/100*U;
+const temp=(i,iz)=>tl!=='a'?+tl:iz?Math.min(70,amb+(70-amb)*(i/iz)**2):70;
+const rT=(A,t)=>{const tb=R20[al?'al2':'cu'+$('cls').value],r=tb&&tb[AS.indexOf(A)];return (r?r/1000:1/m.k/A)*(1+m.a*(t-20))};
+const du1=(i,A,iz)=>k*i*(rT(A,temp(i,iz))*cos+x*XA(A)*sin);
+// Abschaltbedingung: Zs = Zs,Verteilung + Schleife L–PE (Leiter 70 °C), Zs ≤ U0/Ia
+const Ia=fa*In,zmax=absOn?U0/Ia:0;
+const zl1=A=>2*(rT(A,70)+x*XA(A));
+const Labs=A=>absOn?Math.max(0,(zmax-zv)/zl1(A)):Infinity;
+const dyn=qmv()==='d';
+['qaw','qbw'].forEach(i=>$(i).hidden=dyn);
+// Mindestquerschnitt: Kleinspannung (≤ 50 V AC / ≤ 120 V DC) 0,5 mm², sonst 1,5 mm²
+const minA=(sys==='dc'?U<=120:U<=50)?0.5:1.5;
+['qa','qb','qu'].forEach(id=>{for(const o of $(id).options)if(o.value)o.disabled=+o.value<minA});
+if(+$('qa').value<minA)$('qa').value=String(minA);
+if($('qu').value&&+$('qu').value<minA)$('qu').value='';
+let qa=dyn?minA:+$('qa').value,qb=dyn?240:+$('qb').value;if(qa>qb)[qa,qb]=[qb,qa];
+const cell=(A,i)=>{const ti=i-3,nc=al||A<1.5||!tab||tab[ti]==null;const iz=nc?null:tab[ti]*ft;return {A,iz,nc,ok:nc?true:iz>=need}};
+let prev=0;
+const all=AS.map((A,i)=>[A,i]).filter(([A])=>A>=qa&&A<=qb).map(([A,i])=>{
+const r=cell(A,i);r.Ld=dUmax/du1(I,A,r.iz);r.La=Labs(A);r.Lm=Math.min(r.Ld,r.La);r.from=null;r.to=null;
+if(r.ok&&r.Lm>prev){r.from=prev;r.to=r.Lm;prev=r.Lm}
+return r});
+const sel=all.find(r=>r.ok&&r.Lm>=L);
+const fok=all.find(r=>r.ok);
+let rows=all;
+if(dyn&&all.length){const si=sel?all.indexOf(sel):all.length-1,wd=2;rows=all.slice(Math.max(0,si-wd),si+wd+1)}
+let du=0,crit='',zs=null;
+if(sel){
+du=du1(I,sel.A,sel.iz)*L;const t=temp(I,sel.iz),pl=n*I*I*rT(sel.A,t)*L;
+const firstD=all.find(r=>r.ok&&r.Ld>=L);
+crit=sel.nc?'Belastbarkeit nicht geprüft':sel===fok&&all[0]!==sel?'Belastbarkeit':(firstD!==sel?'Abschaltbedingung':'Spannungsfall');
+if(!sel.nc&&sel.A===1.5&&minA===1.5&&dUmax/du1(I,1,null)>=L)crit='Mindestquerschnitt bei '+nf(U,0)+' V: 1,5 mm²';
+setRA(mm(sel.A));
+$('rS').textContent=nf(du/U*100,2)+' % · '+nf(du,2)+' V';
+$('rC').textContent=crit;
+if(In&&In<I)$('rC').textContent='In < Ib: Absicherung kleiner als Betriebsstrom';
+const tiles=[[nf(I,2)+' A','Betriebsstrom'],[sel.nc?'nicht geprüft':nf(sel.iz,2)+' A','Belastbarkeit',sel.nc]];
+if(pre)tiles.push([nf(pre+du/U*100,2)+' %','Spannungsfall gesamt']);
+tiles.push([nf(U*(1-pre/100)-du,2)+' V','Spannung am Ende'],[nf(t,0)+' °C','Leitertemperatur'],[nf(pl,pl<10?2:0)+' W','Verlustleistung']);$('kvx').innerHTML=kvh([[len(sel.Lm),'Reicht bis'],[len(Math.max(0,sel.Lm-L)),'Reserve',L>0&&sel.Lm-L<L*.1]]);
+if(absOn){zs=zv+zl1(sel.A)*L;tiles.push([ohm(zs),'Zs am Ende (max. '+ohm(zmax)+')'],[nf(U0/zs,0)+' A','Ik1 (nötig '+nf(Ia,0)+' A)'])}
+$('kv').innerHTML=kvh(tiles);
+}else{
+setRA('> '+mm(qb));$('rS').textContent='';
+$('rC').textContent=absOn&&zv>=zmax?'Zs an der Verteilung zu hoch':'Kein Querschnitt ausreichend';
+$('kvx').innerHTML='';$('kv').innerHTML=kvh([[nf(I,I<10?2:1)+' A','Betriebsstrom']].concat(absOn?[[ohm(zmax),'Zs max. für '+CHR[fa]+In]]:[]));
+}
+const si2=sel?rows.indexOf(sel):-1;
+let top=Math.max(...(si2>=0?rows.slice(si2,si2+3):rows).filter(r=>r.ok).map(r=>r.Lm),(L||0)*1.15,1);
+if(!isFinite(top))top=Math.max((L||0)*2,100);
+const e=10**Math.floor(Math.log10(top/4)),stepT=[1,2,2.5,5,10].map(f=>f*e).find(st=>top/st<=5);
+const scale=Math.ceil(top/stepT)*stepT;
+const pos=d=>Math.min(d/scale*100,100);
+const rc=r=>'rr'+(r===sel?' sel':'')+(r.ok?'':' no')+(r.nc?' nc':'');
+const rt=r=>!r.ok?'Iz zu klein':'bis '+len(r.Lm);
+const rd=r=>{const p=du1(I,r.A,r.iz)*L/U*100+pre;return `<span${p>pct?' class="over"':''}>ΔU ${nf(p,2)} %</span> bei ${len(L)} · Iz ${r.nc?'nicht geprüft':nf(r.iz,2)+' A'}`};
+const bw=r=>Math.max(pos(r.Lm),.5)+'%';
+const rul=$('rul'),rk=rows.map(r=>r.A).join()+'|'+(L>0);
+if(rul.dataset.k===rk&&rul.children.length===rows.length){
+rows.forEach((r,i)=>{const d=rul.children[i];d.className=rc(r);d.querySelector('.t').textContent=rt(r);d.querySelector('.dt').innerHTML=rd(r);
+let b=d.querySelector('.bar');if(r.ok){if(!b){b=document.createElement('i');b.style.left='0';d.querySelector('.trk').prepend(b)}b.className='bar'+(r.Lm>scale?' cl':'');b.style.width=bw(r)}else if(b)b.remove();
+const m=d.querySelector('.mk');if(m)m.style.left=pos(L)+'%'})
+}else{
+rul.dataset.k=rk;
+rul.innerHTML=rows.map((r,i)=>`<div class="${rc(r)}" style="--i:${i}"><b>${mm(r.A)}</b><span class="dt">${rd(r)}</span><span class="t">${rt(r)}</span><div class="trk">${r.ok?`<i class="bar${r.Lm>scale?' cl':''}" style="left:0;width:${bw(r)}"></i>`:''}${L>0?`<i class="mk" style="left:${pos(L)}%"></i>`:''}</div></div>`).join('');
+}
+const nT=Math.round(scale/stepT),skip=$('ax').clientWidth<320&&nT>4?2:1;
+{const pL=pos(L);$('axm').innerHTML=rows.length&&L>0?`<span style="left:${pL}%;transform:translateX(${pL<8?'0':pL>92?'-100%':'-50%'})">${len(L)}</span>`:''}
+$('ax').innerHTML=rows.length?Array.from({length:nT+1},(_,i)=>i%skip&&i<nT?'':`<span style="left:${i/nT*100}%">${i*stepT>=1000?qs(i*stepT/1000)+" km":qs(i*stepT)+" m"}</span>`).join(''):'';
+// Umkehrrechnung
+const qu=$('qu').value?+$('qu').value:(sel?sel.A:null);
+let uk=null;
+if(qu){
+const c=cell(qu,AS.indexOf(qu));
+const Ld=dUmax/du1(I,qu,c.iz),La=Labs(qu),Lmax=Math.min(Ld,La);
+let lo=0,hi=1e5;
+if(L>0){for(let j=0;j<60;j++){const mid=(lo+hi)/2;if(du1(mid,qu,c.iz)*L<=dUmax)lo=mid;else hi=mid}}else lo=Infinity;
+const lims=[[lo,'Spannungsfall']];
+if(!c.nc)lims.push([c.iz,'Belastbarkeit']);
+if(In)lims.push([In,'Absicherung']);
+const [Imax,by]=lims.reduce((a,b)=>b[0]<a[0]?b:a);
+const bad=!c.nc&&In>c.iz, absBad=absOn&&L>La;
+const P=Imax*pf;
+uk={A:qu,Lmax:c.ok?Lmax:null,Lby:La<Ld?'Abschaltbedingung':'Spannungsfall',Imax,P,by,bad,absBad,nc:c.nc};
+const tl2=[
+[c.ok?len(Lmax):'Iz zu klein','Max. Länge',!c.ok],
+[bad?'Iz < In':(Imax===Infinity?'∞':nf(Imax,2)+' A'),'Max. Strom bei '+len(L),bad],
+[bad?'–':(Imax===Infinity?'∞':kw(P)),'Max. Leistung ('+(bad||by==='Absicherung'?'In':by==='Belastbarkeit'?'Iz':'ΔU')+')']];
+if(absOn)tl2.push([absBad?'nicht erfüllt':'erfüllt','Abschaltung bei '+len(L),absBad]);
+tl2.push([c.nc?'nicht geprüft':nf(c.iz,2)+' A','Belastbarkeit',c.nc]);
+$('ukv').innerHTML=kvh(tl2);
+}else $('ukv').innerHTML='';
+C0={sys,U,I,pv,pu,cos,L,pct,pre,v,In,fa,absOn,zv,zs,zmax,Ia,U0,al,rows,sel,du,crit,uk,
+amb:$('amb').selectedOptions[0].textContent,grp:$('grp').selectedOptions[0].textContent,tl:$('tl').selectedOptions[0].textContent,t:sel?temp(I,sel.iz):null,x:!!x,soilM};
+$('rC').classList.remove('inf');$('miss').innerHTML='';const fb=In>0&&In<I;$('rC').classList.toggle('bad',fb);$('exs').classList.toggle('errt',fb);decoC();
+save();stk();
+}
+function stk(){requestAnimationFrame(()=>document.querySelectorAll('.rcol').forEach(s=>s.classList.toggle('stk',s.offsetHeight<innerHeight-24)))}
+$('qu').addEventListener('change',calc);
+$('up').addEventListener('change',e=>{e.stopPropagation();if($('up').value)$('u').value=$('up').value;else{$('u').select()}calc()});
+$('up').addEventListener('input',e=>e.stopPropagation());
+// Tastatur: Inhalt beim Betreten markieren, Enter springt zum nächsten Feld
+const FO=()=>[...document.querySelectorAll('#frm input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not(:disabled),#frm select:not(:disabled):not(.upk):not(.us),#layBtn')].filter(e=>e.offsetParent);
+document.querySelectorAll('#frm input[inputmode=decimal]').forEach(e=>{e.setAttribute('enterkeyhint','next');e.addEventListener('focus',()=>{try{e.select()}catch(x){}})});
+const REQ=['p','l','u','dv'];
+$('frm').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT'||e.target.inputMode!=='decimal')return;e.preventDefault();
+const j=REQ.indexOf(e.target.id);
+if(j>=0){const nx=[1,2,3].map(k=>REQ[(j+k)%4]).find(id=>!(nv(id)>0));if(nx){$(nx).focus();return}if(nv(e.target.id)>0){e.target.blur();return}}
+const f=FO(),i=f.indexOf(e.target);(f[i+1]||e.target).focus()});
+$('rst').addEventListener('click',()=>{clr();calc();$('p').focus()});
+['qa','qb','qmm'].forEach(i=>$(i).addEventListener('change',calc));
+$('ex').addEventListener('toggle',save);
+function clr(){['p','l'].forEach(i=>$(i).value='');$('pre').value='0';$('dv').value='4';$('cos').value='1';$('qu').value='';$('pu').value='W'}
+let flt='';
+function drawPk(){
+$('pkf').innerHTML=['',...REFS].map(r=>`<button type="button" data-r="${r}" class="${r===flt?'on':''}">${r||'Alle'}</button>`).join('');
+$('pkl').innerHTML=VA.filter(v=>!flt||v[2]===flt).map(v=>`<button type="button" data-v="${v[0]}" class="${v[0]===$('lay').value?'on':''}">${svg(v[4])}<span><b>${v[1]} · ${v[2]}</b><span>${v[3]}</span></span></button>`).join('');
+}
+const openPk=()=>{drawPk();$('pk').classList.add('open');document.body.style.overflow='hidden';$('pkx').focus()};
+const closePk=()=>{$('pk').classList.remove('open');document.body.style.overflow='';$('layBtn').focus()};
+$('layBtn').addEventListener('click',openPk);
+$('pkx').addEventListener('click',closePk);
+$('pk').addEventListener('click',e=>{if(e.target===$('pk'))closePk()});
+$('pkf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.r;drawPk()});
+$('pkl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('lay').value=b.dataset.v;closePk();calc()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pk').classList.contains('open'))closePk();if($('inf').classList.contains('open'))closeInf()});
+const openInf=()=>{$('inf').classList.add('open');document.body.style.overflow='hidden';$('infx').focus()};
+const closeInf=()=>{$('inf').classList.remove('open');document.body.style.overflow='';$('infb').focus()};
+$('infb').addEventListener('click',openInf);$('infx').addEventListener('click',closeInf);
+$('inf').addEventListener('click',e=>{if(e.target===$('inf'))closeInf()});
+// Vorlagen (localStorage, bleiben bei neuen Versionen erhalten)
+const VK='er-vorlagen';
+const vGet=()=>{try{const a=JSON.parse(localStorage.getItem(VK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const vSet=a=>{try{localStorage.setItem(VK,JSON.stringify(a));return true}catch(e){return false}};
+const state=()=>{const o={sys:sysv(),xr:$('xr').checked,xv:1,qm:qmv()};ids.forEach(i=>o[i]=$(i).value);return o};
+function applyState(o){if(o.lay&&VA.some(v=>v[0]===o.lay))$('lay').value=o.lay;fillSel();ids.forEach(i=>{if(o[i]!=null&&i!=='lay')$(i).value=o[i]});if($('s_'+o.sys))$('s_'+o.sys).checked=true;$('xr').checked=o.xv?!!o.xr:true;$('qmm').checked=o.qm==='m';lastSys=sysv()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const vSum=o=>{const v=VA.find(x=>x[0]===o.lay);return [SYS[o.sys],o.u&&o.u+' V',o.p&&o.p+' '+o.pu,o.l&&o.l+' m',v&&'Verlegeart '+v[1]+' · '+v[2],+o.fu?o.fu+' A':''].filter(Boolean).join(' · ')};
+function drawVl(hi){const a=vGet();$('vll').innerHTML=a.length?a.map((t,i)=>`<div class="vli${t.n===hi?' on':''}" style="--i:${i}"><button type="button" class="vlo" data-i="${i}"><b>${esc(t.n)}</b><span>${esc(vSum(t.o))}</span></button><button type="button" class="vld" data-i="${i}" aria-label="Vorlage ${esc(t.n)} löschen">${ic('del')}</button></div>`).join(''):'<p class="vle">Noch keine Vorlagen gespeichert.</p>'}
+const openVl=()=>{hideTip();closeMenu(false);drawVl();$('vlm').textContent='';$('vl').classList.add('open');document.body.style.overflow='hidden';$('vln').focus()};
+const closeVl=()=>{$('vl').classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('.vlb').forEach(b=>b.addEventListener('click',openVl));
+$('vlx').addEventListener('click',closeVl);
+$('vl').addEventListener('click',e=>{if(e.target===$('vl'))closeVl()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vl').classList.contains('open'))closeVl()});
+function vSave(){const n=$('vln').value.trim();if(!n){$('vln').focus();$('vlm').textContent='Bitte einen Namen eingeben.';return}const a=vGet().filter(t=>t.n!==n);a.unshift({n,d:Date.now(),o:state()});$('vlm').textContent=vSet(a)?'„'+n+'“ gespeichert.':'Speichern nicht möglich.';$('vln').value='';drawVl(n)}
+$('vlsv').addEventListener('click',vSave);
+$('vln').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vSave()}});
+$('vll').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=vGet(),i=+b.dataset.i;if(!a[i])return;
+if(b.classList.contains('vld')){if(b.classList.contains('cf')){const n=a[i].n;a.splice(i,1);vSet(a);drawVl();$('vlm').textContent='„'+n+'“ gelöscht.'}else{$('vll').querySelectorAll('.vld.cf').forEach(x=>x.classList.remove('cf'));b.classList.add('cf');$('vlm').textContent='Zum Löschen nochmal tippen.'}return}
+applyState(a[i].o);closeVl();calc()});
+$('vlex').addEventListener('click',async()=>{const a=vGet();if(!a.length){$('vlm').textContent='Keine Vorlagen zum Exportieren.';return}const txt=JSON.stringify({app:'Elektro-Rechner',v:1,vorlagen:a},null,1),fn='Elektro-Rechner Vorlagen.json';
+let dlc=null;try{if(window.claude&&window.claude.use)dlc=await window.claude.use('downloads')}catch(e){}
+if(dlc){try{await dlc.save({filename:fn,data:txt});$('vlm').textContent=a.length+' Vorlagen exportiert.'}catch(e){$('vlm').textContent='Export abgebrochen.'}return}
+const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=fn;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('vlm').textContent=a.length+' Vorlagen exportiert.'});
+$('vlim').addEventListener('click',()=>$('vlf').click());
+$('vlf').addEventListener('change',async()=>{const f=$('vlf').files[0];$('vlf').value='';if(!f)return;try{const j=JSON.parse(await f.text()),inn=(Array.isArray(j)?j:j.vorlagen||[]).filter(t=>t&&typeof t.n==='string'&&t.o&&typeof t.o==='object');const a=vGet().filter(t=>!inn.some(x=>x.n===t.n));vSet(inn.concat(a));drawVl();$('vlm').textContent=inn.length+' Vorlagen importiert.'}catch(e){$('vlm').textContent='Datei konnte nicht gelesen werden.'}});
+
+// Lauftext für abgeschnittene Feldbeschriftungen
+document.querySelectorAll('.tf>span').forEach(sp=>{const w=document.createElement('span');w.className='mqw';const i=document.createElement('span');i.className='mqi';while(sp.firstChild)i.append(sp.firstChild);w.append(i);sp.append(w)});
+function mq(){document.querySelectorAll('.mqw').forEach(w=>{if(!w.clientWidth)return;const i=w.firstChild,d=i.scrollWidth-w.clientWidth;const on=d>2;w.classList.toggle('mq',on);if(on){w.style.setProperty('--d',-d+'px');w.style.setProperty('--t',Math.max(4,d/12+3)+'s')}})}
+// Hover-Hilfe
+const TIPS={
+s_dc:'Gleichstrom, z. B. Photovoltaik, Batterie oder 24-V-Steuerspannung. Gerechnet mit Hin- und Rückleiter.',
+s_1:'Wechselstrom, einphasig mit Außenleiter und N, z. B. 230 V. Gerechnet mit Hin- und Rückleiter.',
+s_3:'Drehstrom, dreiphasig mit drei Außenleitern, z. B. 400 V. Gerechnet mit √3 und symmetrischer Last.',
+u:'Nennspannung des Stromkreises. Wechselstrom: Außenleiter gegen N, z. B. 230 V. Drehstrom: Außenleiter gegen Außenleiter, z. B. 400 V. Ab 230 V (über 50 V AC / 120 V DC) mindestens 1,5 mm².',
+p:'Leistung des Verbrauchers in W oder kW. Alternativ den Betriebsstrom in A eingeben (Einheit rechts wählen).',
+l:'Einfache Leitungslänge vom Schutzorgan bis zum Verbraucher, nicht Hin- und Rückleiter zusammen.',
+dv:'Zulässiger Spannungsfall gesamt in % der Nennspannung, einschließlich Vorbelastung. Richtwerte: 3 % Zähler bis Verbraucher (DIN 18015-1), 4 % Hausanschluss bis Verbraucher (DIN VDE 0100-520), 5 % Kleinspannungsbeleuchtung (DIN VDE 0100-715).',
+layBtn:'Verlegeart nach DIN VDE 0298-4. Sie bestimmt die Strombelastbarkeit der Leitung.',
+pre:'Spannungsfall, der bis zur Verteilung schon entsteht. Er wird vom zulässigen Gesamtwert abgezogen. Hausanschluss bis Zähler max. 0,5 % bei bis 100 kVA (VDE-AR-N 4100).',
+cos:'Leistungsfaktor des Verbrauchers. Ohmsche Last 1, Motoren etwa 0,8 bis 0,9.',
+mat:'Leitermaterial der Leitung.',
+tl:'Leitertemperatur für den Widerstand. Standard 70 °C (sichere Seite). Automatisch: aus der Auslastung Ib/Iz, ergibt bei kleiner Last weniger Spannungsfall.',
+cls:'Leiteraufbau nach DIN EN 60228. Feindrähtig (Klasse 5, z. B. H07RN-F, Steuerleitungen) hat etwas mehr Widerstand als ein- oder mehrdrähtig (Klasse 1/2, z. B. NYM, NYY).',
+amb:'Temperatur der Umgebung der Leitung, bei Erdverlegung des Erdreichs. Bezug: 30 °C Luft, 20 °C Erdreich.',
+grp:'Anzahl der nebeneinander verlegten belasteten Stromkreise bzw. Kabel. Mehr Häufung verringert die Belastbarkeit.',
+xr:'Induktiver Widerstand der Leitung, je nach Querschnitt etwa 0,07 bis 0,11 Ω/km. Standard ein; wirkt nur bei cos φ unter 1.',
+qmm:'Ein: Querschnittsbereich für das Diagramm selbst festlegen. Aus: automatisch zwei Stufen um das Ergebnis.',
+qa:'Kleinster Querschnitt, der berücksichtigt wird.',
+qb:'Größter Querschnitt, der berücksichtigt wird.',
+qu:'Querschnitt, für den maximale Länge, maximaler Strom und maximale Leistung berechnet werden.',
+
+
+
+
+
+
+
+};
+Object.entries(TIPS).forEach(([id,t])=>{const e=$(id);if(!e)return;const h=e.closest('.tf')||e.closest('label')||e;h.dataset.tip=t});
+let tipT;const tip=$('tip');
+const hideTip=()=>{clearTimeout(tipT);tip.classList.remove('on')};
+function showTip(h){tip.textContent=h.dataset.tip;tip.dataset.for=h.dataset.tip;const r=h.getBoundingClientRect();tip.style.left='0px';tip.style.top='0px';tip.classList.add('on');
+const w=tip.offsetWidth,ht=tip.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+6;if(y+ht>innerHeight-8)y=r.top-ht-6;tip.style.left=x+'px';tip.style.top=y+'px'}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const h=e.target.closest('[data-tip]');if(!h){hideTip();return}if(tip.dataset.for===h.dataset.tip&&tip.classList.contains('on'))return;
+clearTimeout(tipT);tipT=setTimeout(()=>showTip(h),450)});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const h=e.target.closest('[data-tip]');if(h&&!h.contains(e.relatedTarget))hideTip()});
+addEventListener('scroll',hideTip,true);document.addEventListener('pointerdown',e=>{if(!e.target.closest('.tipb'))hideTip()});
+// Touch-Geräte: ⓘ zum Antippen
+if(matchMedia('(any-hover: none)').matches||/[?&]touch\b/.test(location.search)){document.querySelectorAll('[data-tip]').forEach(h=>{if(h.closest('.tg')||h.id==='layBtn')return;
+const b=document.createElement('button');b.type='button';b.className='tipb';b.tabIndex=-1;b.setAttribute('aria-label','Info');b.innerHTML=ic('info');
+const ctl=h.querySelector('input:not([type=hidden]),select');if(h.tagName==='LABEL'&&ctl&&ctl.id)h.htmlFor=ctl.id;
+h.classList.add('has-tip');h.append(b)
+b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(tip.classList.contains('on')&&tip.dataset.for===h.dataset.tip)hideTip();else showTip(h)})})}
+// Eigenes Auswahlmenü statt nativer Liste
+const menu=$('menu');let mSel=null;
+function closeMenu(focus){if(!mSel)return;menu.classList.remove('on');const s=mSel;mSel=null;if(focus)s.focus({preventScroll:true})}
+function openMenu(sel){if(sel.disabled)return;if(mSel===sel){closeMenu(true);return}hideTip();mSel=sel;
+menu.innerHTML='';[...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.textContent=o.textContent;b.dataset.v=o.value;b.disabled=o.disabled;if(o.value===sel.value){b.classList.add('sel');b.setAttribute('aria-selected','true')}
+b.addEventListener('click',()=>{if(sel.value!==o.value){sel.value=o.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}closeMenu(true)});menu.append(b)});
+const host=sel.closest('.tf')||sel,r=host.getBoundingClientRect();menu.style.minWidth=Math.max(140,Math.round(r.width))+'px';menu.style.left='0px';menu.style.top='0px';menu.classList.add('on');
+const w=menu.offsetWidth,h=menu.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+4;if(y+h>innerHeight-8&&r.top-h-4>8)y=r.top-h-4;menu.style.left=x+'px';menu.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px';
+const cur=menu.querySelector('.sel')||menu.querySelector('button:not(:disabled)');if(cur){cur.scrollIntoView({block:'nearest'});cur.focus({preventScroll:true})}}
+document.querySelectorAll('.tf select').forEach(sel=>{const b=document.createElement('button');b.type='button';b.className='csb';b.tabIndex=-1;b.setAttribute('aria-hidden','true');
+b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMenu(sel)});sel.after(b);
+sel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='F4'||(e.altKey&&e.key==='ArrowDown')){e.preventDefault();openMenu(sel)}});
+sel.addEventListener('mousedown',e=>{e.preventDefault();openMenu(sel)})});
+menu.addEventListener('keydown',e=>{const items=[...menu.querySelectorAll('button:not(:disabled)')],i=items.indexOf(document.activeElement);
+if(e.key==='ArrowDown'){e.preventDefault();(items[i+1]||items[0]).focus()}else if(e.key==='ArrowUp'){e.preventDefault();(items[i-1]||items[items.length-1]).focus()}
+else if(e.key==='Escape'){e.preventDefault();closeMenu(true)}else if(e.key==='Tab'){closeMenu(false)}else if(e.key==='Home'){e.preventDefault();items[0].focus()}else if(e.key==='End'){e.preventDefault();items[items.length-1].focus()}});
+document.addEventListener('pointerdown',e=>{if(mSel&&!menu.contains(e.target)&&!e.target.closest('.csb'))closeMenu(false)},true);
+addEventListener('scroll',e=>{if(mSel&&!menu.contains(e.target))closeMenu(false)},true);addEventListener('resize',()=>closeMenu(false));
+// Umschalter hell/dunkel
+const THI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M4.9 4.9L6.3 6.3M17.7 17.7L19.1 19.1M2 12H4M20 12H22M4.9 19.1L6.3 17.7M17.7 6.3L19.1 4.9"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4A6.5 6.5 0 0 0 20 14.5Z"/>'};
+const mqD=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mqD.matches};
+function thUpd(){const d=isDark(),b=$('thm');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${THI[d?'sun':'moon']}</svg>`;b.setAttribute('aria-label',d?'Helles Design':'Dunkles Design');b.dataset.tip=d?'Zum hellen Design wechseln':'Zum dunklen Design wechseln';document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=d?'#0A0F14':'#F5EEE4')}
+$('thm').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('er-theme',t)}catch(e){}hideTip();thUpd()});
+mqD.addEventListener('change',thUpd);
+thUpd();
+fillSel();
+load();
+clr();
+let lastSys=sysv();
+document.querySelectorAll('input[name=sys]').forEach(r=>r.addEventListener('change',()=>{
+const s=sysv();{const u=nv('u');if((u===DEF[lastSys]||UP[lastSys].includes(u))&&!UP[s].includes(u))$('u').value=DEF[s]}lastSys=s;calc()}));
+$('frm').addEventListener('input',calc);
+$('frm').addEventListener('change',calc);
+$('frm').addEventListener('submit',e=>e.preventDefault());
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{calc();mq()},150)});
+$('ex').addEventListener('toggle',()=>setTimeout(mq,0));
+calc();
+mq();
+// Desktop: Leistung sofort bereit zum Tippen (Handy nicht, sonst öffnet sich die Tastatur)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!document.activeElement?.matches?.('input,select,textarea'))$('p').focus({preventScroll:true});
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
