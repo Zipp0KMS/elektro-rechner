@@ -1,5 +1,5 @@
-// Elektro-Rechner Service Worker – Version 1.59
-const C="elektro-rechner-1.59";
+// Elektro-Rechner Service Worker – Version 1.60
+const C="elektro-rechner-1.60";
 const FILES=["index.html","manifest.webmanifest?v=1.43","icon-1.43.svg","icon-maskable-1.43.svg","favicon-1.43.svg","logo-dark-1.43.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

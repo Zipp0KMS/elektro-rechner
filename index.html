@@ -112,12 +112,22 @@ h2 .ms .ic{width:13px;height:13px;margin-right:4px;color:var(--warn);vertical-al
 #rul .rr{animation:fin .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes fin{from{opacity:0;transform:translateY(4px)}}
+.card{animation:fin .4s ease-out backwards}#bars{animation-delay:.08s}
+#bars.go .kv>div{animation:fin .35s ease-out backwards}#bars.go .kv>div:nth-child(2){animation-delay:60ms}#bars.go .kv>div:nth-child(3){animation-delay:120ms}#bars.go .kv>div:nth-child(4){animation-delay:180ms}#bars.go .kv>div:nth-child(n+5){animation-delay:240ms}
+.tg label,.tbtn,.pbtn,.thb{transition:transform .12s,background .15s,border-color .15s,color .15s}
+.tg label:active,.tbtn:active,.pbtn:active,.thb:active{transform:scale(.95)}
+.tg input:checked+.ic{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.thb svg{animation:thin .4s cubic-bezier(.2,.8,.2,1)}@keyframes thin{from{transform:rotate(-90deg) scale(.5);opacity:0}}
+#rst.spin .ic{animation:spin .5s cubic-bezier(.2,.8,.2,1)}@keyframes spin{from{transform:rotate(-360deg)}}
+.ex[open]>.g{animation:fin .25s ease-out}.ch2,.ms{animation:fin .25s ease-out}
+.kvx b,.st b,#rS,.rr .t{font-variant-numeric:tabular-nums}
 main:not([hidden]){animation:fin .25s ease-out}
 .open .dlg{animation:dlg .2s cubic-bezier(.2,.8,.2,1)}
 @keyframes dlg{from{opacity:0;transform:scale(.96)}}
 #rul .rr .dt{display:none;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#rul .rr .dt .over{color:var(--warn);font-weight:500}
 @media(min-width:901px){main{grid-template-columns:minmax(360px,420px) minmax(0,1fr);align-items:start}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.rcol.stk{position:sticky;top:12px}#rul .rr{grid-template-columns:auto minmax(0,1fr) auto}#rul .rr .dt{display:block}}
 .full{grid-column:1/-1}
+#frm>.tf:has(#l){grid-area:3/2}#frm>.tf:has(#dv){grid-area:3/1}
 .tf{position:relative;display:block;background:var(--fill);border:1px solid var(--div);border-radius:12px;min-height:56px;transition:border-color .15s,box-shadow .15s}
 .tf:hover{border-color:var(--mut)}
 .tf:focus-within{border-color:var(--prim);box-shadow:inset 0 0 0 1px var(--prim)}
@@ -273,7 +283,7 @@ h2 .ic{width:22px;height:22px;vertical-align:-3px;margin-right:8px;color:var(--p
 </div>
 <div id="tip" role="tooltip"></div>
 <div id="menu" role="listbox"></div>
-<footer class="ft"><button type="button" class="tbtn" id="infb"><i data-ic="book"></i>Berechnungsgrundlagen</button><div>Version 1.59 · erstellt von Sebastian Klaus</div></footer>
+<footer class="ft"><button type="button" class="tbtn" id="infb"><i data-ic="book"></i>Berechnungsgrundlagen</button><div>Version 1.60 · erstellt von Sebastian Klaus</div></footer>
 <div id="inf" class="pk2">
 <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="inft">
 <div class="dh"><h2 id="inft">Berechnungsgrundlagen</h2><button type="button" class="ib" id="infx" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12Z"/></svg></button></div>
@@ -301,7 +311,8 @@ h2 .ic{width:22px;height:22px;vertical-align:-3px;margin-right:8px;color:var(--p
 <h3>Nicht berücksichtigt</h3>
 <p>Belastbarkeit unter 1,5 mm², für Aluminium und für direkte Erdverlegung (Verlegearten 72, 73; DIN VDE 0276-603) — dort nur Spannungsfall, Anzeige „nicht geprüft“. Absicherung (Überlastschutz, Abschaltbedingung, Schaltvermögen, Selektivität), Kurzschlussfestigkeit (k² · S² ≥ I² · t), Fehlerstrom-Schutzeinrichtungen, Oberschwingungen und belasteter Neutralleiter, Mindestquerschnitte, Häufung über 20 Stromkreise (gebündelt) bzw. über 9 Kabel (andere Anordnungen), VPE-Isolierung (90 °C).</p>
 <h3>Änderungsverlauf</h3>
-<p>1.59 Info-Symbole am Handy einheitlich oben rechts im Feld, Auswahlpfeile auf Höhe des Werts, Ströme und Spannungen einheitlich mit zwei Nachkommastellen, „Iz zu klein“ in Kupfer statt Rot<br>
+<p>1.60 Leistung über Kabellänge, Spannungsfall unter Spannung, Zahlen zählen hoch und weitere Animationen, Startauswahl der Leistung am PC verbessert<br>
+1.59 Info-Symbole am Handy einheitlich oben rechts im Feld, Auswahlpfeile auf Höhe des Werts, Ströme und Spannungen einheitlich mit zwei Nachkommastellen, „Iz zu klein“ in Kupfer statt Rot<br>
 1.58 Hinweis „Mindestquerschnitt bei 230 V: 1,5 mm²“, Wort „Maßgebend“ entfernt<br>
 1.57 Reaktanz je Querschnitt und standardmäßig eingeschaltet<br>
 1.56 Leiterwiderstand nach DIN EN 60228 (Klasse 5 oder 1/2), Leitertemperatur standardmäßig 70 °C, Spannung am Ende, kleine Werte mit zwei Nachkommastellen<br>
@@ -568,8 +579,38 @@ const GGS=[2,4,6,10,16,20,25,32,35,40,50,63,80,100,125,160,200,224,250,315,355,4
 const ohm=z=>nf(z,z<10?2:1)+' Ω';
 const kw=P=>P>=1000?nf(P/1000,2)+' kW':nf(P,P<100?2:0)+' W';
 let C0=null;
-function setRA(t){const e=$('rA');if(e.textContent===t)return;e.textContent=t;e.classList.remove('pop');if(t!=='–'){void e.offsetWidth;e.classList.add('pop')}}
-function calc(){
+function setRA(t){const e=$('rA'),neu=e.dataset.v!==t;e.textContent=t;if(!neu)return;e.dataset.v=t;e.classList.remove('pop');if(t!=='–'){void e.offsetWidth;e.classList.add('pop')}}
+// Zahlen zählen vom bisher gezeigten zum neuen Wert
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const NUM=/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+const shown=new Map(),runs=new Map();
+function count(key,el){
+ cancelAnimationFrame(runs.get(key));
+ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],to=[];
+ for(let t;(t=w.nextNode());){if(t.parentElement.closest('svg'))continue;const m=t.data.match(NUM);if(m){nodes.push([t,t.data]);m.forEach(x=>to.push(+x.replace(/\./g,'').replace(',','.')))}}
+ const old=shown.get(key),from=old&&old.length===to.length?old:to.map(()=>0);
+ if(RM.matches||from.every((v,i)=>v===to[i])){shown.set(key,to);return}
+ const dur=old?450:800;let t0;
+ const step=p=>{const k=1-(1-p)**3;let i=0;const cur=[];
+  nodes.forEach(([t,end])=>{t.data=p<1?end.replace(NUM,x=>{const v=from[i]+(to[i]-from[i])*k;cur[i++]=v;const d=(x.split(',')[1]||'').length;return v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:x.includes('.')})}):end});
+  shown.set(key,p<1?cur:to)};
+ step(0);
+ const tick=now=>{t0??=now;const p=Math.min(1,(now-t0)/dur);step(p);if(p<1)runs.set(key,requestAnimationFrame(tick))};
+ runs.set(key,requestAnimationFrame(tick));
+}
+let had=false;
+function anim(){
+ const has=$('rA').dataset.v!=='–';
+ $('bars').classList.toggle('go',has&&!had);had=has;
+ if(!has){runs.forEach(cancelAnimationFrame);shown.clear();return}
+ count('rA',$('rA'));count('rS',$('rS'));
+ document.querySelectorAll('#kvx b,#kv b').forEach(b=>count('k:'+b.nextElementSibling.textContent,b));
+ document.querySelectorAll('#ukv b').forEach((b,i)=>count('u:'+i,b));
+ document.querySelectorAll('#rul .rr').forEach(r=>{const a=r.querySelector('b').textContent;count('t:'+a,r.querySelector('.t'));count('d:'+a,r.querySelector('.dt'))});
+ const x=$('axm').firstElementChild;if(x)count('ax',x);
+}
+function calc(){calcRaw();anim()}
+function calcRaw(){
 fillSel();fillUp();
 ['u','p','l','dv'].forEach(i=>{$(i).closest('.tf').classList.toggle('req',!(nv(i)>0))});
 const sys=sysv(),U=nv('u'),pv=nv('p'),pu=$('pu').value,L=nv('l'),pct=nv('dv');
@@ -715,7 +756,7 @@ $('frm').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='
 const j=REQ.indexOf(e.target.id);
 if(j>=0){const nx=[1,2,3].map(k=>REQ[(j+k)%4]).find(id=>!(nv(id)>0));if(nx){$(nx).focus();return}if(nv(e.target.id)>0){e.target.blur();return}}
 const f=FO(),i=f.indexOf(e.target);(f[i+1]||e.target).focus()});
-$('rst').addEventListener('click',()=>{clr();calc();$('p').focus()});
+$('rst').addEventListener('click',()=>{const b=$('rst');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');clr();calc();$('p').focus()});
 ['qa','qb','qmm'].forEach(i=>$(i).addEventListener('change',calc));
 $('ex').addEventListener('toggle',save);
 function clr(){['p','l'].forEach(i=>$(i).value='');$('pre').value='0';$('dv').value='4';$('cos').value='1';$('qu').value='';$('pu').value='W'}
@@ -851,10 +892,17 @@ let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>
 $('ex').addEventListener('toggle',()=>setTimeout(mq,0));
 calc();
 mq();
-// Desktop: Leistung sofort bereit zum Tippen (Handy nicht, sonst öffnet sich die Tastatur)
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!document.activeElement?.matches?.('input,select,textarea'))$('p').focus({preventScroll:true});
+// Desktop: Leistung sofort bereit zum Tippen (Handy nicht, sonst öffnet sich die Tastatur).
+// Mehrfach versucht, weil manche Browser den Fokus erst nach dem vollständigen Laden annehmen.
+const desk=()=>matchMedia('(any-pointer:fine)').matches&&matchMedia('(any-hover:hover)').matches;
+const frei=()=>!document.activeElement||document.activeElement===document.body;
+const sf=()=>{if(desk()&&frei()&&!document.querySelector('#pk.open,.pk2.open'))$('p').focus({preventScroll:true})};
+sf();requestAnimationFrame(sf);setTimeout(sf,300);addEventListener('load',()=>setTimeout(sf,50));addEventListener('pageshow',sf);addEventListener('focus',sf);
+// Einfach lostippen: Ziffern ohne ausgewähltes Feld landen in der Leistung
+document.addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[0-9,.]$/.test(e.key))sf()});
 }
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>
+
